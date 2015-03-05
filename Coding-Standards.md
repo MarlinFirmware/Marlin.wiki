@@ -94,9 +94,8 @@ Marlin is written in C/C++ and must be able to compile with the supplied Makefil
 ###Marlin-specific Conventions
 Since Marlin is an Arduino firmware and not a desktop application, much care has been taken to keep code size at a minimum, and to avoid using any features that may overtax the hardware, including demanding math operations.
 
-- `#define` is used ⧸⧸liberally, especially for configuration values
-- `millis()` is expensive⧸⧸for 
-- `millis()` is a function call⧸⧸ so cache it if you need it more than once
+- `#define` is used liberally, especially for configuration values
+- `millis()` is expensive so cache it if you need it more than once
 - Pre-calculate if possible instead of calculating on the fly
 
 ## Useful links
