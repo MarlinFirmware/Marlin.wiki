@@ -1,3 +1,5 @@
+[G0/G1](#g0g1-move): Move
+
 ### G0/G1: Move
     Usage: G0 Xnnn Ynnn Znnn Ennn Fnnn Snnn
            G1 Xnnn Ynnn Znnn Ennn Fnnn Snnn
