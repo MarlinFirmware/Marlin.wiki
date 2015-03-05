@@ -1,4 +1,3 @@
-## Coding Standards
 Please follow these coding standards for contributing code to Marlin. Pull requests which fail to follow good coding standards may be postponed for cleanup.
 
 ### Indentation
