@@ -1,5 +1,21 @@
 Please follow these coding standards for contributing code to Marlin. Pull requests which fail to follow good coding standards may be postponed for cleanup.
 
+- Syntax Standards
+  - [Indentation](#indentation) - Elements that require indentation
+  - [Bracket Style](#bracket-style) - The one true bracket style
+  - [Spacing](#spacing) - No tabs allowed, 2 space indentation, etc.
+  - [Comments](#comments)
+- Names and Symbols
+  - [Capitalization](#capitalization)
+  - [Filenames](#filenames)
+  - [Directories](#directories)
+  - [Libraries](#libraries)
+- Language Features
+  - [Language Features](#language-features)
+  - [Preprocessor Directives](#preprocessor-directives)
+- [Marlin-specific Conventions](marlin-specific-conventions)
+  - [Adding New Features to Marlin](#adding-new-features)
+
 ### Indentation
 Indentation is important for readability and maintainability of code, and provides guidance for naïve code editors (e.g., TextMate, Sublime, et. al.) to properly fold code blocks by level.
 
@@ -91,8 +107,10 @@ Marlin is written in C/C++ and must be able to compile with the supplied Makefil
 - Use `#define` macros to avoid repeating boilerplate code.
   Consider both readability and maintainability.
 
-###Marlin-specific Conventions
-Since Marlin is an Arduino firmware and not a desktop application, much care has been taken to keep code size at a minimum, and to avoid using any features that may overtax the hardware, including demanding math operations.
+##Marlin-specific Conventions
+
+###Adding New Features
+Since Marlin is an Arduino firmware and not a desktop application, much care has been taken to keep code size at a minimum, and to avoid using any features that may overtax the hardware, including demanding math operations. New features should try to conserve the limited resources available and allocate a fixed amount of memory (apart from `auto` variables) to do their work.
 
 - `#define` is used liberally, especially for configuration values
   - Use `#define MYFEATURE` for feature switches.
