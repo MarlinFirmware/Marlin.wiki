@@ -85,9 +85,9 @@ Marlin is written in C/C++ and must be able to compile with the supplied Makefil
 
 ### Preprocessor directives
 
-- Use `#define` instead of `const` for configurable values
-- Don't use `#if` / `#endif` for commenting-out unused, old or broken code. We have a git repository to manage such parts of the codebase.
-- Use `#if` / `#endif` to prevent disabled features from compiling.
+- Use `#define` instead of `const` for configurable values (for now)
+- Don't use `#if` / `#endif` for commenting-out unused, old or broken code. We have a git repository!
+- Use `#if[[n]def]` / `#endif` to prevent disabled features from compiling.
 - Use `#define` macros to avoid repeating boilerplate code.
   Consider both readability and maintainability.
 
@@ -95,7 +95,26 @@ Marlin is written in C/C++ and must be able to compile with the supplied Makefil
 Since Marlin is an Arduino firmware and not a desktop application, much care has been taken to keep code size at a minimum, and to avoid using any features that may overtax the hardware, including demanding math operations.
 
 - `#define` is used liberally, especially for configuration values
-- `millis()` is expensive so cache it if you need it more than once
+  - Use `#define MYFEATURE` for feature switches.
+  - Feature settings have some flexibility, and can have values.
+  - Test features with `#if[n]def` / `#if [!]defined(MYFEATURE)`.
+  - Indent the code between `#if…` and `#endif` for naive code-folding.
+  - Add a comment: `#endif // MYFEATURE` — Only if the `#endif` is _far away_!
+
+__Example:__
+```
+#define MYFEATURE
+
+...
+
+#if defined(MYFEATURE) && !defined(YOURFEATURE)
+  #ifdef HISFEATURE
+  #else // !HISFEATURE
+  #endif // !HISFEATURE
+#endif // MYFEATURE
+```
+
+- `millis()` can be expensive so put it in a `uint32_t` if you need it more than once.
 - Pre-calculate if possible instead of calculating on the fly
 
 ## Useful links
