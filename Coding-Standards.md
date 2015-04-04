@@ -70,9 +70,14 @@ else {
 ## Names and Symbols
 ### Capitalization
 
-  - ClassMethod
-  - classData (or class_data?)
-  - localVar (or local_var?)
+  - `your_function_name(int in_integer, float in_float=0.0)`
+  - `MyClass`
+  - `ClassMethod`
+  - `classData`
+  - `local_variable`
+  - `global_variable`
+  - `MACRO_NAME` – anything created with `#define`
+  - `EnumeratedType`
 
 ### Filenames
 
