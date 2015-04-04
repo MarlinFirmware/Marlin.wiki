@@ -1,20 +1,23 @@
 Please follow these coding standards for contributing code to Marlin. Pull requests which fail to follow good coding standards may be postponed for cleanup.
 
-- Syntax Standards
+- Coding Style
   - [Indentation](#indentation) - Elements that require indentation
   - [Bracket Style](#bracket-style) - The one true bracket style
   - [Spacing](#spacing) - No tabs allowed, 2 space indentation, etc.
-  - [Comments](#comments)
+  - [Comments](#comments) - Multi-line, single-line…
 - Names and Symbols
   - [Capitalization](#capitalization)
   - [Filenames](#filenames)
   - [Directories](#directories)
   - [Libraries](#libraries)
-- Language Features
-  - [Language Features](#language-features)
-  - [Preprocessor Directives](#preprocessor-directives)
+- [Language Features](#language-features)
+  - [Primitive Types](#primitive-types) – Maybe you know a few
+  - [Memory Usage] – 
+  - [No Extended Features]
+  - [Avoid Expensive Code](#avoid-expensive-code) – Arduino is fast, but not _that_ fast
 - [Marlin-specific Conventions](marlin-specific-conventions)
-  - [Adding New Features to Marlin](#adding-new-features)
+  - [Preprocessor Directives](#preprocessor-directives) – Faster compilation, smaller code
+  - [Adding a New Features](#adding-a-new-feature) – Make Marlin better with your own code
 
 ### Indentation
 Indentation is important for readability and maintainability of code, and provides guidance for naïve code editors (e.g., TextMate, Sublime, et. al.) to properly fold code blocks by level.
@@ -83,21 +86,36 @@ else {
 
 Whenever possible use functions supplied by avr-libc or Arduino bundled libraries. Any libraries required to compile Marlin should be included in the package so that they are guaranteed to be compatible versions.
 
-### Language Features
+## Language Features
 
 Marlin is written in C/C++ and must be able to compile with the supplied Makefile and an up-to-date version of Arduino. Backward-compatibility to earlier versions of Arduino is not required, but we can deal with this on an issue-to-issue basis.
 
+### Primitive Types
+
   - On AVR both `int` and `short` are 16-bits, and `long` is 32 bits.
+
+### Memory Usage
+
   - DO NOT use dynamic memory allocations such as
       `malloc()`, `free()`, `new`, `delete`
-      _(some exceptions may be considered)_
+  - _(Some exceptions may be considered, with caveats!)_
+
+### No Extended Features
+
   - DO NOT use extended C++ features like:
     - Exceptions (throw / catch)
     - Virtual functions / classes
     - Templates
     - Standard Template Library (STL)
 
+### Avoid Expensive Code
+
+- `millis()` can be expensive so put it in a `uint32_t` if you need it more than once.
+- Pre-calculate if possible instead of calculating on the fly
+
  ---
+
+## Marlin-specific Conventions
 
 ### Preprocessor directives
 
@@ -107,9 +125,7 @@ Marlin is written in C/C++ and must be able to compile with the supplied Makefil
 - Use `#define` macros to avoid repeating boilerplate code.
   Consider both readability and maintainability.
 
-##Marlin-specific Conventions
-
-###Adding New Features
+### Adding a New Feature
 Since Marlin is an Arduino firmware and not a desktop application, much care has been taken to keep code size at a minimum, and to avoid using any features that may overtax the hardware, including demanding math operations. New features should try to conserve the limited resources available and allocate a fixed amount of memory (apart from `auto` variables) to do their work.
 
 - `#define` is used liberally, especially for configuration values
@@ -119,21 +135,55 @@ Since Marlin is an Arduino firmware and not a desktop application, much care has
   - Indent the code between `#if…` and `#endif` for naive code-folding.
   - Add a comment: `#endif // MYFEATURE` — Only if the `#endif` is _far away_!
 
-__Example:__
+####Example:
+__In Configuration.h:__
 ```
+// Enable this to make something new happen
 #define MYFEATURE
-
-...
-
+#ifdef MYFEATURE
+  #define MYFEATURE_SETTING 12.5
+  #undef OVERRIDDEN_FEATURE // This won't be needed with MYFEATURE
+  #ifdef INCOMPAT_FEATURE
+    #
+  #endif
+#endif
+```
+__In SanityCheck.h:__
+```
+/**
+ * My feature
+ */
+#if defined(MYFEATURE) && defined(INCOMPAT_FEATURE)
+  #error MYFEATURE is not compatible with INCOMPAT_FEATURE
+#endif
+```
+__In Conditionals.h:__
+```
+/**
+ * My feature
+ */
+#if defined(MYFEATURE)
+  #undef OVERRIDDEN_FEATURE
+  #undef OVERRIDDEN_SETTING
+  #define OVERRIDDEN_SETTING 1234
+#endif
+```
+__In Marlin_main.cpp, for example:__
+```
+// My Feature, when Your Feature is disabled
 #if defined(MYFEATURE) && !defined(YOURFEATURE)
+  my_feature_function(); // Run my feature, possible an inline function taking refs
   #ifdef HISFEATURE
+    ...
+    call_something();
+    ...
   #else // !HISFEATURE
+    ...
+    call_something_else();
+    ...
   #endif // !HISFEATURE
 #endif // MYFEATURE
 ```
-
-- `millis()` can be expensive so put it in a `uint32_t` if you need it more than once.
-- Pre-calculate if possible instead of calculating on the fly
 
 ## Useful links
   - [Atmel AVR4027: Tips and Tricks to Optimize Your C Code for 8-bit AVR Microcontrollers](http://www.atmel.com/images/doc8453.pdf)
