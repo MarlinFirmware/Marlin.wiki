@@ -12,8 +12,8 @@ Please follow these coding standards for contributing code to Marlin. Pull reque
   - [Libraries](#libraries)
 - [Language Features](#language-features)
   - [Primitive Types](#primitive-types) – Maybe you know a few
-  - [Memory Usage] – 
-  - [No Extended Features]
+  - [Memory Usage](#memory-usage) – Static data is mandatory
+  - [Extended Language Features](#extended-language-features) – Don't use them
   - [Avoid Expensive Code](#avoid-expensive-code) – Arduino is fast, but not _that_ fast
 - [Marlin-specific Conventions](marlin-specific-conventions)
   - [Preprocessor Directives](#preprocessor-directives) – Faster compilation, smaller code
@@ -86,7 +86,7 @@ else {
 
 Whenever possible use functions supplied by avr-libc or Arduino bundled libraries. Any libraries required to compile Marlin should be included in the package so that they are guaranteed to be compatible versions.
 
-## Language Features
+## Extended Language Features
 
 Marlin is written in C/C++ and must be able to compile with the supplied Makefile and an up-to-date version of Arduino. Backward-compatibility to earlier versions of Arduino is not required, but we can deal with this on an issue-to-issue basis.
 
