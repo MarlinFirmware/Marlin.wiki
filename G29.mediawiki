@@ -1,0 +1,32 @@
+==== Description ====
+Probe the bed Z height and enable bed leveling compensation. Requires [[ENABLE_AUTO_BED_LEVELING]] or [[MANUAL_BED_LEVELING]].
+
+==== Examples ====
+ G29    ; Probe the bed using default settings
+ G29 P3 ; Probe the bed at 3 x 3 points
+
+==== Arguments ====
+ E Engage (before) and disengage the probe (after) each point.
+ 
+ P  Size of the grid that will be probed (P x P points). Requires AUTO_BED_LEVELING_GRID.
+ 
+ S  XY travel speed between probe points (in mm/min). Requires AUTO_BED_LEVELING_GRID.
+ 
+ D  Dry-Run flag. Just test the bed Topology - Don't apply or clear
+    the leveling compensation matrix. Useful to check the topology
+    after a first run of G29. Requires AUTO_BED_LEVELING_GRID.
+ 
+ V  Set the verbose level (0-4).
+ 
+ T  Generate a Bed Topology Report. Requires AUTO_BED_LEVELING_GRID.
+ 
+ F  Set the Front limit of the probing grid. Requires AUTO_BED_LEVELING_GRID.
+ B  Set the Back limit of the probing grid. Requires AUTO_BED_LEVELING_GRID.
+ L  Set the Left limit of the probing grid. Requires AUTO_BED_LEVELING_GRID.
+ R  Set the Right limit of the probing grid. Requires AUTO_BED_LEVELING_GRID.
+
+==== Discussion ====
+There is no standard bed leveling, so this command will behave differently depending on the Marlin configuration options.
+
+==== Notes ====
+* The printer must be homed with [[G28]] first.
