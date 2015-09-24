@@ -93,3 +93,4 @@ For example, suppose you measured the endstop position and it was 20mm to the ri
  #define Z_PROBE_OFFSET_FROM_EXTRUDER 2.75
 
 That's it! Enjoy never having to calibrate your Z endstop or level your bed by hand again!
+
