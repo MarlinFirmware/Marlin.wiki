@@ -1,7 +1,7 @@
 [[Main Page]]  
 [[Repositories]]  
 [[Branches]]  
-[[Setup]]
+[[Setup]]  
 [[Marlin Configuration]]
 
 [[Contributing]]  
