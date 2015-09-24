@@ -25,3 +25,4 @@ Arcs are drawn as perfect circular segments, with the number of degrees (hence, 
 * It's up to slicers to decide when to use arcs. Check your slicer settings to see if it implements firmware arcs.
 * Z movement in arc moves takes place in the first segment instead of being distributed over the whole move (Marlin 1.0.2)
 * [[G3]] is used for counter-clockwise arcs.
+
