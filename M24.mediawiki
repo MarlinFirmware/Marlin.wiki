@@ -1,0 +1,8 @@
+==== Description ====
+Start printing the file selected with [[M23]].
+
+==== Example ====
+ M24
+
+==== Description ====
+M24 begins printing the file that has been selected and opened with [[M23]]. If no file has been selected M24 does nothing.
