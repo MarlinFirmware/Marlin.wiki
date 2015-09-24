@@ -11,6 +11,8 @@ In older releases it may be enough to uncomment a dislay/pannel with a sd-card r
 Uncommenting SDSUPPORT there does not harm.
 
 --- Fix Me - On ---
+
 The SD- or MMC- Card must be formatted as FAT and must have a MMC interface.
 This is more likely with cards <= 2GB.
+
 --- Fix Me - OFF ---
