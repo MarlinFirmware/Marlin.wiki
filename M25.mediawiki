@@ -1,0 +1,12 @@
+==== Description ====
+Pause an ongoing SD print. If nothing is being printed this does nothing.
+
+==== Example ====
+ M25
+
+==== Discussion ====
+M25 pauses SD card printing, but doesn't immediately pause movement. Any movements still in the planner buffer from previous commands will continue. (Marlin 1.0.3)
+
+==== Notes ====
+* M25 is typically used by host software to pause printing. It can be used in G-Code to pause.
+* To pause printing for filament change use [[M600]].
