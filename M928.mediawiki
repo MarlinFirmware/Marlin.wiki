@@ -1,0 +1,11 @@
+==== Description ====
+Open a new or existing file on the SD card for logging.
+
+==== Example ====
+ M928 path/to/logfile.gco
+
+==== Arguments ====
+ <filename> The full DOS 8.3 path to the file. The actual path will be saved in upper-case.
+
+==== Description ====
+M928 creates a file for logging and turns on logging. All commands sent until the next [[M29]] will be written to the log file before being processed. [[M29]] closes the file and turns off logging.
