@@ -1,0 +1,214 @@
+Marlin supports a wide variety of 3D printers, including all RAMPS variants, and is adaptable to virtually any Arduino-based electronics through pin-mapping – assigning the right name to each pin.
+
+Several files in the Marlin source code provide hardware support, but the core files supporting electronics are:
+* <code>boards.h</code> contains the full list of boards supported by Marlin. Set [[MOTHERBOARD]] to one of the boards listed here.
+* <code>pins.h</code> manages pin definitions and includes the appropriate <code>pins_BOARD.h</code> file for the [[MOTHERBOARD]].
+* The <code>pins_BOARDNAME.h</code> files contain the pin definitions for each board. Many of these just include RAMPS_13 and alter some pins.
+
+If you're making a custom Arduino-based board, you should try to use standard RAMPS 1.3 pinouts as much as possible, or map closely with some other board that has a good layout. The more a new board is like an existing board, the easier it will be to integrate with Marlin.
+
+= Supported Boards =
+To select your particular board, in [[Configuration.h]] file you simply change the line `#define MOTHERBOARD BOARD_RAMPS_EFB` to your particular board's name, which can be found in <code>boards.h</code>.
+
+== Gen 3 ==
+
+[http://reprap.org/wiki/Generation_3_Electronics Generation 3 Electronics] were used in the MakerBot Cupcake CNC and adapted to replace earlier generation electronics in the RepRap Darwin. 
+
+=== GEN3_PLUS (9) ===
+[http://reprap.org/wiki/Generation_3_Electronics Gen3]+ (ATmega644P/ATmega1284P)
+
+=== GEN3_MONOLITHIC (22) ===
+[http://reprap.org/wiki/Generation_3_Electronics Gen3] Monolithic Electronics (ATmega644P)
+
+== Gen 6 ==
+
+=== GEN6 (5) ===
+[http://reprap.org/wiki/Gen6 Gen6] (ATmega644P/ATmega1284P)
+
+=== GEN6_DELUXE (51) ===
+[http://reprap.org/wiki/Gen6 Gen6 "Deluxe"] (ATmega644P/ATmega1284P)
+
+== Generation 7 Electronics ==
+
+=== GEN7_12 (11) ===
+[http://reprap.org/wiki/Generation_7_Electronics Generation 7 Electronics] [http://reprap.org/wiki/Generation_7_Electronics#28._Mar_2011:_v1.1 v1.1], [http://reprap.org/wiki/Generation_7_Electronics#12._May_2011:_v1.2 v1.2] (ATmega644P/ATmega644P/ATmega1284P)
+
+=== GEN7_13 (12) ===
+[http://reprap.org/wiki/Generation_7_Electronics Generation 7 Electronics] [http://reprap.org/wiki/Generation_7_Electronics#22._July_2011:_1.3 Generation 7 Electronics v1.3] (ATmega644P/ATmega644P/ATmega1284P)
+
+=== GEN7_14 (13) ===
+[http://reprap.org/wiki/Generation_7_Electronics#15._May_2012:_Gen7Board_v1.4 Generation 7 Electronics v1.4] (ATmega644P/ATmega644P/ATmega1284P)
+
+=== GEN7_CUSTOM (10) ===
+[https://github.com/Alfons3/Generation_7_Electronics Alfons3's custom Generation 7 Electronics] (ATmega644P/ATmega644P/ATmega1284P)
+
+== RAMPS ==
+
+[http://reprap.org/wiki/RAMPS RepRap Arduino Mega Pololu Shield]
+
+=== RAMPS_OLD (3) ===
+[http://reprap.org/wiki/RAMPS_1.2 MEGA/RAMPS up to 1.2] (ATmega1280/ATmega2560)
+
+=== RAMPS_13_EFB (33) ===
+RAMPS [http://reprap.org/wiki/RAMPS_1.3 1.3] / [http://reprap.org/wiki/RAMPS_1.4 1.4] with outputs: Extruder, Fan, Bed (ATmega1280/ATmega2560)
+
+=== RAMPS_13_EEB (34) ===
+RAMPS [http://reprap.org/wiki/RAMPS_1.3 1.3] / [http://reprap.org/wiki/RAMPS_1.4 1.4] with outputs: Extruder0, Extruder1, Bed (ATmega1280/ATmega2560)
+
+=== RAMPS_13_EFF (35) ===
+RAMPS [http://reprap.org/wiki/RAMPS_1.3 1.3] / [http://reprap.org/wiki/RAMPS_1.4 1.4] with outputs: Extruder, Fan, Fan (ATmega1280/ATmega2560)
+
+=== RAMPS_13_EEF (36) ===
+RAMPS [http://reprap.org/wiki/RAMPS_1.3 1.3] / [http://reprap.org/wiki/RAMPS_1.4 1.4] with outputs: Extruder0, Extruder1, Fan (ATmega1280/ATmega2560)
+
+== RAMPS-like ==
+
+=== 3DRAG (77) ===
+[http://reprap.org/wiki/3Drag_controller 3Drag Controller] (ATmega1280/ATmega2560)
+
+=== K8200 (78) ===
+[http://www.k8200.eu/ Velleman K8200] (ATmega1280/ATmega2560) is derived from 3Drag Controller and has identical pin assignments.
+
+=== FELIX2 (37) ===
+[http://shop.felixprinters.com/product-catalog/spare-parts/3d-printer-electronics-board-felixprinters.html Felix 2.0+] (ATmega1280/ATmega2560)
+
+=== MKS_BASE (40) ===
+The [http://reprap.org/wiki/MKS_BASE_1.0 MKS BASE 1.0] (ATmega1280/ATmega2560) is a custom board with pin assignments nearly identical to RAMPS 1.4.
+
+=== WITBOX (41) ===
+The [https://github.com/bq/witbox bq WITBOX] (ATmega1280/ATmega2560) is not a controller board, but an open source box cartesian RAMPS-based printer. The controller is a standard Mega2560 with RAMPS 1.4 configured for a single extruder. Essentially equivalent to RAMPS_13_EFB.
+
+=== HEPHESTOS (42) ===
+The [https://github.com/bq/prusa-i3-hephestos bq Prusa i3 Hephestos] (ATmega1280/ATmega2560) is not a controller board, but an open source variant of the popular Prusa i3 Mendel RepRap. The controller is a standard Mega2560 with RAMPS 1.4 configured for a single extruder.
+
+=== BAM_DICE (401) ===
+[http://www.2printbeta.de/ 2PrintBeta BAM&DICE] (ATmega1280/ATmega2560) with STK drivers. The Beta Arduino Mega (BAM) shield is a crowd-funded open source RAMPS shield with 5 slots for plugin modules instead of the standard stepper driver sockets. The DICE-STK module a stepper driver module utilizing the STK682-010-E with up to 128X micro-stepping. (A4988 also available.)
+
+=== AZTEEG_X3 (67) ===
+[http://reprap.org/wiki/Azteeg_X3 Azteeg X3] (ATmega1280/ATmega2560) is essentially equivalent to RAMPS_13_EFB, with specialized pins for a VIKI display.
+
+=== AZTEEG_X3_PRO (68) ===
+[http://reprap.org/wiki/Azteeg_X3 Azteeg X3] Pro (ATmega1280/ATmega2560) is essentially equivalent to RAMPS_13_EFB, with specialized pins for a VIKI display.
+
+=== MEGACONTROLLER (310) ===
+[http://reprap.org/wiki/Mega_controller Mega Controller] (ATmega2560) is an all-in-one board with connectors for 2 extruders, 3 heaters, and 3 fans. Its accompanying display is the MINIPANEL, basically a standard DOGM display.
+
+== Sanguinololu ==
+
+=== SANGUINOLOLU_11 (6) ===
+[http://reprap.org/wiki/Sanguinololu Sanguinololu] < 1.2 (ATmega644P/ATmega1284P)
+
+=== SANGUINOLOLU_12 (62) ===
+http://reprap.org/wiki/Sanguinololu Sanguinololu] 1.2 and above (ATmega644P/ATmega1284P)
+
+=== AZTEEG_X1 (65) ===
+[http://reprap.org/wiki/Azteeg_X1 Azteeg X1 (ATmega644P/ATmega1284P)
+
+=== MELZI (63) ===
+[http://reprap.org/wiki/Melzi Melzi] (ATmega644P/ATmega1284P)
+
+=== MELZI_MAKR3D (66) ===
+[http://reprap.org/wiki/MaKrMelzi MaKrMelzi] (ATmega1284/ATmega1284P)
+
+=== STB_11 (64) ===
+[http://reprap.org/wiki/STB_Electronics STB Electronics] V1.1 (ATmega1284P)
+
+== Ultimaker ==
+
+=== ULTIMAKER (7) ===
+[http://reprap.org/wiki/Ultimaker%27s_v1.5.7_PCB Ultimaker] (ATmega1280/ATmega2560)
+
+=== ULTIMAKER_OLD (71) ===
+[http://reprap.org/wiki/Ultimaker%27s_v1.5.3_PCB Ultimaker (ATmega1280/ATmega2560) with older electronics]. Pre [http://reprap.org/wiki/Ultimaker%27s_v1.5.4_PCB 1.5.4]. This is rare!
+
+=== ULTIMAIN_2 (72) ===
+Ultimainboard 2.x (ATmega2560) (Uses TEMP_SENSOR 20)
+
+== ReprapWorld Megatronics ==
+
+=== MEGATRONICS (70) ===
+[http://reprap.org/wiki/Megatronics Megatronics] (ATmega2560)
+
+=== MEGATRONICS_2 (701) ===
+[http://reprap.org/wiki/Megatronics_2.0 Megatronics v2.0] (ATmega2560)
+
+=== MEGATRONICS_1 (702) ===
+[http://reprap.org/wiki/Minitronics_10 Minitronics v1.0] (ATmega1281)
+
+=== MEGATRONICS_3 (703) ===
+http://reprap.org/wiki/Megatronics_3.0 Megatronics v3.0] (ATmega2560)
+
+== Open Motion Controller ==
+
+=== OMCA_A (90) ===
+Alpha [http://solderpad.com/folknology/open-motion-controller/ Open Motion Controller] (ATmega644)
+
+=== OMCA (91) ===
+Final [http://solderpad.com/folknology/open-motion-controller/ Open Motion Controller] (ATmega644P/ATmega644)
+
+== Due-based ==
+
+=== DUEMILANOVE_328P (4) ===
+[http://www.arduino.cc/en/Main/ArduinoBoardDuemilanove Duemilanove] (ATmega328P)
+
+=== BAM_DICE_DUE (402) ===
+[http://www.2printbeta.de/ 2PrintBeta BAM&DICE Due] (AT91SAM3X8E) with STK drivers. This variant of the BAM&DICE is made for the Due instead of the Mega.
+
+== Other AT90USB1286 ==
+
+=== PRINTRBOARD (81) ===
+[http://reprap.org/wiki/Printrboard Printrboard] (AT90USB1286)
+
+=== 5DPRINT (88) ===
+The [https://bitbucket.org/makible/5dprint-d8-controller-board 5DPrint D8 Controller] (AT90USB1286) is an open source 3D printer controller, designed for controlling the MakiBox A6 and other RepRap type/small consumer grade 3D printers.
+
+=== BRAINWAVE_PRO (85) ===
+[http://www.metrixcreatespace.com/store/brainwave Brainwave Pro] (AT90USB1286)
+
+=== SAV_MKI (83) ===
+The [http://reprap.org/wiki/SAV_MKI SAV Mk-I] (AT90USB1286) is an improvement on the previous production-grade electronics set (Gen6, Sanguinololu) addressing many shortcomings, designed and developed with contributions and feedback from the RepRap CloneWars group in Spain.
+
+=== TEENSYLU (8) ===
+[http://reprap.org/wiki/Teensylu Teensylu] (AT90USB1286)
+
+=== TEENSY2 (84) ===
+[http://reprap.org/wiki/Teensy_Breadboard#Teensy.2B.2B_2.0 Teensy++2.0] (AT90USB1286)<br/>
+To compile from the command-line:
+ DEFINES=AT90USBxx_TEENSYPP_ASSIGNMENTS HARDWARE_MOTHERBOARD=84 make
+
+== Other ATmega2560 ==
+
+=== RUMBA (80) ===
+[http://reprap.org/wiki/RUMBA RUMBA] (ATmega2560)
+
+=== CHEAPTRONIC (2) ===
+[http://reprap.org/wiki/Cheaptronic Cheaptronic] v1.0 (ATmega2560)
+
+=== ELEFU_3 (21) ===
+[https://github.com/kiyoshigawa/Elefu-RAv3 Elefu Ra v3] (ATmega2560)
+
+=== LEAPFROG (999) ===
+[http://www.lpfrg.com/ Leapfrog] (ATmega1280/ATmega2560)
+
+=== RAMBO (301) ===
+[http://reprap.org/wiki/Rambo RAMBo] (ATmega2560)
+
+== Other ==
+
+=== BRAINWAVE (82) ===
+[http://www.metrixcreatespace.com/store/brainwave Brainwave] (AT90USB646)
+
+=== SETHI (20) ===
+[http://www.sethi3d.com.br/produto/cpu-sethi3d-1e.html Sethi 3D 1E] (ATmega644P/ATmega644/ATmega1284P)
+
+= Supported Add-ons =
+
+== LCD Controllers ==
+
+== SD Cards ==
+
+== Filament Width Sensor ==
+
+== Filament Runout Sensor ==
+
+== BlinkM Color LEDs ==
