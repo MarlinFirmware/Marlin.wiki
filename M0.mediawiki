@@ -1,0 +1,25 @@
+==== Description ====
+Pause and wait for a user reply, with an optional prompt message to display on the LCD controller screen.
+
+==== Arguments ====
+ S<sec>    Maximum time (in seconds) to wait before resuming
+ P<ms>     Maximum time (in milliseconds) to wait before resuming
+ <string>  A string to display on the LCD screen
+
+==== Examples ====
+ M0 Click When Ready
+* Display '''Click When Ready''' on the LCD screen
+* Wait forever for a controller button press
+ M0
+* Display '''Wait for user...''' on the LCD screen
+* Wait forever for a controller button press
+ M0 S10
+* Display '''Wait for user...''' on the LCD screen
+* Wait 10 seconds for a controller button press, then continue
+
+==== Discussion ====
+
+==== Notes ====
+* M1 is a deprecated alias for M0.
+* If both <code>S</code> and <code>P</code> are included, <code>S</code> takes precedence.
+* Without [[Configuration.h/ULTIPANEL|ULTIPANEL]] M0 does nothing.
