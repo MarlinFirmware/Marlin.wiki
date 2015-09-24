@@ -1,0 +1,12 @@
+==== Description ====
+Select a file on the SD card for reading.
+
+==== Examples ====
+ M23 /MISCEL~1/ARMCHAIR/ARMCHA~1.GCO
+ M23 fishnetw.gco
+
+==== Arguments ====
+ <filename> The full DOS 8.3 path to the file. The path is case-insensitive.
+
+==== Discussion ====
+M23 only selects a file for reading, but doesn't start to print it. Use [[M24]] to begin printing.
