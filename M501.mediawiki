@@ -1,0 +1,12 @@
+==== Description ====
+Load stored settings from EEPROM.
+
+==== Examples ====
+ M501
+
+==== Discussion ====
+This command gets the stored settings from EEPROM and immediately applies them.
+
+==== Notes ====
+* Settings are also loaded from EEPROM whenever Marlin reboots.
+* To more permanently apply settings edit the configurations and re-flash Marlin.
