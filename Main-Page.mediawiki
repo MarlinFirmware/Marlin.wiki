@@ -14,7 +14,7 @@ Marlin is a firmware for RepRap 3D printers, the software that resides on the co
 * USB communication
 * A rich dialect of [[G-Code in Marlin|G-Code]]
 * Up to 4 extruders
-* Several [[Supported_Hardware|specific boards]]
+* Several [[Supported Hardware|specific boards]]
 
 === Essential Resources ===
 
