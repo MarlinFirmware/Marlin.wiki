@@ -1,0 +1,11 @@
+==== Description ====
+Set the current SD file read/write position in bytes. If no file is open this does nothing.
+
+==== Example ====
+ M26 S12345
+
+==== Discussion ====
+M26 sets the next position to start reading or writing. The file must have been selected to read with [[M23]] or to write with [[M28]].
+
+==== Notes ====
+* Read the current SD file read/write position with [[M27]].
