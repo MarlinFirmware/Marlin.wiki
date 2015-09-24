@@ -9,4 +9,4 @@
 [[Features]]  
 [[G Code in Marlin]]  
 
-[[Compilng-MarlinDEV-master]]  
+[[Compiling-MarlinDEV-master]]  
