@@ -1,0 +1,12 @@
+Resume after an error Stop.
+
+==== Examples ====
+ M999
+
+==== Discussion ====
+Marlin may do an emergency stop under a couple of circumstances:
+* A dangerous temperature condition occurred, so the print was aborted and heaters disabled
+* A servo probe failed to engage or stow
+
+==== Notes ====
+* After an error stop condition heaters will be disabled. The machine must be brought back up to temperature before M999.
