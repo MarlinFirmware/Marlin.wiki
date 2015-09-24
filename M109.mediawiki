@@ -1,0 +1,20 @@
+==== Description ====
+Optionally set the target temperature for an extruder, then wait in a loop until the target temperature is reached.
+==== Examples ====
+ M109         ; Wait for the current extruder's hotend to reach target temperature
+ M109 S190    ; Set the current extruder's hotend temperature and wait
+ M109 T1 S220 ; Set the hotend temperature for Extruder 1 and wait
+==== Arguments ====
+ S<celsius> Optional. The temperature to set and wait for. Don't wait if cooling down.
+ R<celsius> Optional. The temperature to set and wait for. Always wait.
+ T<target>  An optional extruder number.
+==== [[AUTOTEMP]] Arguments ====
+ F<factor>  Set autotemp factor and enable autotemp. (M109 without this argument disables autotemp.)
+ S<celsius> Minimum temperature
+ B<celsius> Maximum temperature
+See [[AUTOTEMP]] for further discussion.
+==== Discussion ====
+M109 changes the target temperature for an extruder's hotend and waits for the temperature to be reached before proceeding with the next command. If you don't want to pause for heating, use [[M104]].
+==== Notes ====
+* If both <code>S</code> and <code>R</code> parameters are given, <code>S</code> takes precedence.
+* With [[DUAL_X_CARRIAGE]] this sets the temperature for both hotends, adding an offset to the second temperature (as set by the [[M605]] <code>R</code> parameter).
