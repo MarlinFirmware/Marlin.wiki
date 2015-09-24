@@ -1,0 +1,11 @@
+==== Description ====
+Release the SD card.
+
+==== Example ====
+ M22
+
+==== Discussion ====
+M22 tells the firmware to make the card reader unavailable for reading and printing.
+
+==== Notes ====
+This is just a software switch. Use [[M21]] to re-enable the card for reading and printing.
