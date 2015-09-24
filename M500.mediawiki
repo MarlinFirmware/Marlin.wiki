@@ -1,0 +1,13 @@
+==== Description ====
+Store current settings to EEPROM.
+
+==== Examples ====
+ M500
+
+==== Discussion ====
+This command is used to save adjusted settings to EEPROM. The next time the board powers up the stored settings will automatically be used.
+
+==== Notes ====
+* Whenever you flash a new version of Marlin the stored settings may be reset.
+* To more permanently apply settings edit the configurations and re-flash Marlin.
+* This command may fail silently during a print session, and can only be guaranteed to work before and after printing.
