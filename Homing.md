@@ -1,9 +1,10 @@
 !!!Work in progress!!!
 
 What parameters have an influence to [G28] (Homing),
-the real possition of the nozzle,
-the displayed
-and reported position?
+the movement,
+the real position of the nozzle,
+the reported,
+and displayed position?
 
 At least there are:
 Configuration:
@@ -64,4 +65,4 @@ Previously send g-codes:
 * M851
 * ...
 
-
+Ups - that's a lot!
