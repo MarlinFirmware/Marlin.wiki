@@ -3,7 +3,7 @@
 * Install following the usual procedure for your computer system.
 
 ==== Download Marlin Firmware ====
-* [https://github.com/MarlinFirmware/MarlinDev/archive/dev.zip Latest Development version]
+* [https://github.com/MarlinFirmware/MarlinDev Latest Development version]
 ** Use the <code>Download Zip</code> button for the latest code (HEAD), or
 ** For development use the <code>Fork</code> button to make a fork. See [[Contributing|Contributing to Marlin]].
 * [https://github.com/MarlinFirmware/Marlin/archive/RC.zip 1.1.0 Release Candidate] (beta)
