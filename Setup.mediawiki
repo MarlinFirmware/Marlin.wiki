@@ -6,8 +6,8 @@
 * [https://github.com/MarlinFirmware/Marlin/tree/Development Latest Development version]
 ** Use the <code>Download Zip</code> button for the latest code (HEAD), or
 ** For development use the <code>Fork</code> button to make a fork. See [[Contributing|Contributing to Marlin]].
+* [https://github.com/MarlinFirmware/Marlin/archive/RC.zip 1.1.0 Release Candidate] (beta)
 * [https://github.com/MarlinFirmware/Marlin/releases Stable versions]
-** [https://github.com/MarlinFirmware/Marlin/archive/RC.zip 1.1.0 Release Candidate] (beta)
 ** [https://github.com/MarlinFirmware/Marlin/archive/1.0.2-1.zip Version 1.0.2-1]
 ** [https://github.com/MarlinFirmware/Marlin/archive/1.0.1.zip Version 1.0.1]
 
