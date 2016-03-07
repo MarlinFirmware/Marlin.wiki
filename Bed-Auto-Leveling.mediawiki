@@ -3,7 +3,7 @@ See the section for each option below for specifics about installation and confi
 
 = Common Settings =
 
-Uncomment the [[AUTO_BED_LEVELING_FEATURE]] ([[ENABLE_AUTO_BED_LEVELING]]) option (disabled by default).
+Uncomment the [[AUTO_BED_LEVELING_FEATURE]] (1.0.x [[ENABLE_AUTO_BED_LEVELING]]) option (disabled by default).
 
 The following options define the probing positions. These are good starting values for a smaller print-bed. It's recommended to use more clearance from borders on the first run, then move the probe points as close as possible to borders:
 
