@@ -1,4 +1,4 @@
-=== Introduction ===
+= Introduction =
 Marlin is a huge C++ program, but when it comes to configuring a build of Marlin there are only two files you need to worry about. To configure Marlin for a specific machine, edit or replace <code>Configuration.h</code> and <code>Configuration_adv.h</code> prior to building the binary .hex image or flashing the board. If you have these files from an older version of Marlin, you can usually just drop them in place to build the new version. (Marlin will give warnings about any deprecated options.)
 
 Marlin uses "directives" for most of its configuration options. Directives aren't pretty, but they allow Marlin to leave out blocks of code that aren't needed, producing the smallest, fastest code possible for your configuration. Settings are enabled, disabled, and given values using C preprocessor syntax like so:
@@ -6,12 +6,12 @@ Marlin uses "directives" for most of its configuration options. Directives aren'
  //#define THIS_IS_DISABLED // a comment about this disabled switch
  #define OPTION_VALUE 22 // a comment about this parameter
 
-== Sources of Documentation ==
+= Sources of Documentation =
 The documentation begun below is very incomplete. We should really give each option a wiki page and organize by theme. This takes time and effort, but we do consider documentation an important part of a release. So any help in improving this documentation is welcome. Please join in the discussion at https://github.com/MarlinFirmware/Marlin/issues/3088.
 
 While there are some good articles and YouTube videos on the subject of Marlin configuration and customization, we realize they are no substitute for comprehensive and robust documentation. So while we get it together, please keep in mind that '''the configuration files themselves will always contain the most up-to-date documentation about configuration options'''. Marlin developers have done a laudable job in these files of explaining (at least in a fuzzy way) what each setting is about, that the potential pitfalls are, and so on. We've also tried to make sure that if you forget something obvious, `SanityCheck.h` will catch it.
 
-=== Getting Started ===
+= Getting Started =
 If you've never calibrated a RepRap machine before, here are some links to resources to help get you started:
 * http://reprap.org/wiki/Calibration
 * http://youtu.be/wAL9d7FgInk
@@ -29,8 +29,8 @@ The most important values to obtain are:
 * Types of thermistors
 * Type of LCD controller and other components
 
-=== Configuration.h ===
-==== Identifying Information ====
+= Configuration.h =
+== Identifying Information ==
   STRING_VERSION "1.0.3 dev"
   STRING_VERSION_CONFIG_H __DATE__ " " __TIME__
   STRING_CONFIG_H_AUTHOR "(none, default config)"
@@ -73,7 +73,7 @@ Use POWER_SUPPLY to select the type of power supply, as below. Enable PS_DEFAULT
 * 1 = ATX
 * 2 = X-Box 360 203Watts (the blue wire connected to PS_ON and the red wire to VCC)
 
-==== Thermal Settings ====
+== Thermal Settings ==
 
   TEMP_SENSOR_0 1
   TEMP_SENSOR_1 0
@@ -135,7 +135,7 @@ Define all your attached temperature sensors here. The following temperature sen
   // EXTRUDER_WATTS (12.0*12.0/6.7)
   // BED_WATTS (12.0*12.0/1.1)
 
-==== PID Temperature Control ====
+== PID Temperature Control ==
 
   BANG_MAX 255
   PID_MAX BANG_MAX
@@ -154,7 +154,7 @@ Define all your attached temperature sensors here. The following temperature sen
     DEFAULT_Kd 114
   '''#endif'''
 
-==== PID Bed Temperature Control ====
+== PID Bed Temperature Control ==
 
   // PIDTEMPBED
   '''#ifdef PIDTEMPBED'''
@@ -168,19 +168,19 @@ Define all your attached temperature sensors here. The following temperature sen
 
   MAX_BED_POWER 255
 
-==== Prevent Dangerous or Lengthy Extrude ====
+== Prevent Dangerous or Lengthy Extrude ==
 
   PREVENT_DANGEROUS_EXTRUDE
   PREVENT_LENGTHY_EXTRUDE
   EXTRUDE_MINTEMP 170
   EXTRUDE_MAXLENGTH (X_MAX_LENGTH+Y_MAX_LENGTH)
 
-==== Thermal Runaway Protection ====
+== Thermal Runaway Protection ==
   THERMAL_PROTECTION_HOTENDS
   THERMAL_PROTECTION_BED
 When something goes wrong with a temperature sensor, the software can catch this and prevent the heater from staying on and burning up your hot-end, your filament, and your property. Without thermal runaway protection, there is nothing to prevent a heater from staying on at full power continuously in the event of a sensor failure. Thermal Runaway Protection is enabled by default, and we ''strongly insist that you always leave them enabled''.
 
-==== Mechanical Settings ====
+== Mechanical Settings ==
 
   // COREXY
   // DELTA
@@ -247,7 +247,7 @@ Choose one of these three alternative kinematics if needed. [[Delta kinematics|D
   Y_MAX_POS 200
   Z_MAX_POS 200
 
-==== Filament Runout Sensor ====
+== Filament Runout Sensor ==
 
   // FILAMENT_RUNOUT_SENSOR
   '''#ifdef FILAMENT_RUNOUT_SENSOR'''
@@ -256,7 +256,7 @@ Choose one of these three alternative kinematics if needed. [[Delta kinematics|D
     FILAMENT_RUNOUT_SCRIPT "M600"
   '''#endif'''
 
-==== Manual Bed Leveling ====
+== Manual Bed Leveling ==
 
   // MANUAL_BED_LEVELING
   '''#ifdef MANUAL_BED_LEVELING'''
@@ -276,7 +276,7 @@ Choose one of these three alternative kinematics if needed. [[Delta kinematics|D
 
   Z_PROBE_REPEATABILITY_TEST
 
-==== Bed Auto-Leveling ====
+== Bed Auto-Leveling ==
 
   // ENABLE_AUTO_BED_LEVELING
   '''#ifdef ENABLE_AUTO_BED_LEVELING'''
@@ -326,7 +326,7 @@ Choose one of these three alternative kinematics if needed. [[Delta kinematics|D
     // MANUAL_Z_HOME_POS 402
   '''#endif'''
 
-==== Movement Settings ====
+== Movement Settings ==
 
   HOMING_FEEDRATE { 50*60, 50*60, 4*60, 0 }
 
@@ -343,7 +343,7 @@ Choose one of these three alternative kinematics if needed. [[Delta kinematics|D
   DEFAULT_ZJERK 0.4
   DEFAULT_EJERK 5.0
 
-==== Custom M Codes ====
+== Custom M Codes ==
 
   CUSTOM_M_CODES
   '''#ifdef CUSTOM_M_CODES'''
@@ -358,7 +358,7 @@ Choose one of these three alternative kinematics if needed. [[Delta kinematics|D
     EEPROM_CHITCHAT
   '''#endif'''
 
-==== LCD and SD Controller Settings ====
+== LCD and SD Controller Settings ==
 
   PLA_PREHEAT_HOTEND_TEMP 180
   PLA_PREHEAT_HPB_TEMP 70
@@ -432,13 +432,13 @@ Choose one of these three alternative kinematics if needed. [[Delta kinematics|D
 
   // BLINKM
 
-==== Servos ====
+== Servos ==
 
   // NUM_SERVOS 3
   // SERVO_ENDSTOPS { -1, -1, 0 }
   // SERVO_ENDSTOP_ANGLES { 0,0, 0,0, 70,0 }
 
-==== Filament Width Sensor ====
+== Filament Width Sensor ==
 
   // FILAMENT_SENSOR
   FILAMENT_SENSOR_EXTRUDER_NUM 0
