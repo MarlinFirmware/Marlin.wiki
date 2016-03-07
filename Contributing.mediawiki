@@ -16,7 +16,11 @@ To get involved with the latest **cutting-edge development and testing on Versio
 Release versions of Marlin periodically exhibit bugs. While you can report a bug in the Issue Queue, if you have any coding skills you also have the option to contribute a patch based on your own fork. Minor releases will be made periodically integrating the best patches.
 
 == Release Candidates ==
-Occasionally we take the development branch and create a first Release Candidate for public testing. We then start tagging <code>RC</code> releases like "1.1.0-RC1", "1.1.0-RC2", and so on. Under this system the "RC" branch always points to the latest tagged release candidate. At the same time we create the branch "RCBugFix" to integrate patches for issues in "RC." The "RCBugFix" branch will contain "RC" plus all the latest patches that pass inspection. Eventually patches in "RCBugFix" graduate to "RC" and we tag a new release candidate. Once we have a release candidate that isn't falling apart at the seams we move to a full release and the "RC" branch will start getting usage for the next point release.
+Occasionally we take the development branch and create a Release Candidate for public testing on the way to a formal version release. We start tagging <code>RC</code> releases for the new version, such as "1.1.0-RC1", "1.1.0-RC2", and so on. Under this scheme the branch "RC" always points to the latest tagged release candidate.
+
+The branch "RCBugFix" starts out with the latest "RC", but any patches that pass inspection will be merged into it over time. (So "[https://github.com/MarlinFirmware/Marlin/tree/RCBugFix RCBugFix]" is effectively the latest well-heeled code during a release cycle.)
+
+Sooner or later all the patches that survive in "RCBugFix" graduate to "RC" and we tag a new release candidate. Once we have a release candidate that holds up against aggressive testing by the community we move on to a full release. At that point the release goes into bug fixing mode with occasional point releases.
 
 == Current Development ==
 To get involved with the latest **cutting-edge development and testing on Version 1.2 and beyond**, head over to the [https://github.com/MarlinFirmware/MarlinDev/wiki Marlin Development Wiki]. There you can find guidance on the new file layout, obtaining the hardware support package, and how to integrate Marlin with Arduino >= 1.6.7.
