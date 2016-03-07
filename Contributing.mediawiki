@@ -36,9 +36,10 @@ If you've implemented a fix or feature in your own Marlin, don't just tell us ab
 == Patching Bugs In Releases ==
 Report issues in release versions in the Issue Queue for this tree. To contribute patches to release versions or release candidates, use the appropriate "BugFix" branch. For example, make PRs against "RCBugFix" for any patches to "RC" and when 1.1.0 is released, we will have a "BugFix-1.1.0" branch). If you need guidance making Pull Requests, first consult the Github documentation and then ask for help.
 
-* '''RCBugFix''': Patches for the latest RC. '''(Don't make PRs against RC!)'''
-* '''BugFix-1.1.0''': Patches for Release 1.1.0
-* '''BugFix-1.0.2''': Patches for Release 1.0.2
+* Get the latest release from the [https://github.com/MarlinFirmware/Marlin/releases Marlin Releases] page.
+* Before submitting a [https://github.com/MarlinFirmware/Marlin/issues bug report] about RC, check the issue queue and test [https://github.com/MarlinFirmware/Marlin/tree/RCBugFix RCBugFix] to see if the issue exists there also.
+* Make all PRs against [https://github.com/MarlinFirmware/Marlin/tree/RCBugFix RCBugFix]. '''(Don't make PRs against RC!)'''
+* Report issues and bugs in <code>RC</code> and <code>RCBugFix</code> to the [https://github.com/MarlinFirmware/Marlin/issues Marlin Issue Queue].
 
 == Contributing New Features ==
 For new features you should make your new feature branch from the MarlinFirmware/MarlinDev tree (See Above). But feel free to implement features for 1.1.x versions of Marlin also, as the code has close parity with 1.2.x development, and later point releases may adopt non-disruptive new features over time into the 1.1.x branch.
