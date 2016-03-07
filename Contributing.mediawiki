@@ -18,8 +18,6 @@ Release versions of Marlin periodically exhibit bugs. While you can report a bug
 ==== Release Candidates ====
 Occasionally we take the development branch and create a first Release Candidate for public testing. At that point we start tagging <code>RC</code> releases like <code>RC1</code>, <code>RC2</code>, and so on. Under this system the <code>RC</code> branch always points to the latest tagged <code>RC</code> release. The branch <code>RCBugFix</code> is based on the latest release candidate, and then receives new patches that will eventually go into the next <code>RC</code>.
 
- This wiki describes current and upcoming Release versions of Marlin, currently [Version 1.0.2-1](https://github.com/MarlinFirmware/Marlin/releases/tag/1.0.2-1) and the upcoming [Version 1.1.0](https://github.com/MarlinFirmware/Marlin/releases). Most of the documentation here is still under development. Please pitch in if you see any topic that needs improvement.
-
 ## Current Development ##
 To get involved with the latest **cutting-edge development and testing on Version 1.2 and beyond**, head over to the [Marlin Development Wiki](https://github.com/MarlinFirmware/MarlinDev/wiki). There you can find guidance on the new file layout, obtaining the hardware support package, and how to integrate Marlin with Arduino >= 1.6.7.
 
