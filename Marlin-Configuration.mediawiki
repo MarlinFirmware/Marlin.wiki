@@ -1,8 +1,15 @@
 === Introduction ===
-The Marlin firmware is configured for a specific machine by editing the <code>Configuration.h</code> and <code>Configuration_adv.h</code> files prior to building the binary .hex image or flashing the board. Marlin uses "compiler directives" for most configuration options, to produce a minimal binary and optimize performance. So Marlin configuration options use C preprocessor syntax:
+Marlin is a huge C++ program, but when it comes to configuring a build of Marlin there are only two files you need to worry about. To configure Marlin for a specific machine, edit or replace <code>Configuration.h</code> and <code>Configuration_adv.h</code> prior to building the binary .hex image or flashing the board. If you have these files from an older version of Marlin, you can usually just drop them in place to build the new version. (Marlin will give warnings about any deprecated options.)
+
+Marlin uses "directives" for most of its configuration options. Directives aren't pretty, but they allow Marlin to leave out blocks of code that aren't needed, producing the smallest, fastest code possible for your configuration. Settings are enabled, disabled, and given values using C preprocessor syntax like so:
  #define THIS_IS_ENABLED // a comment about this switch
  //#define THIS_IS_DISABLED // a comment about this disabled switch
  #define OPTION_VALUE 22 // a comment about this parameter
+
+== Sources of Documentation ==
+The documentation begun below is very incomplete. We should really give each option a wiki page and organize by theme. This takes time and effort, but we do consider documentation an important part of a release. So any help in improving this documentation is welcome. Please join in the discussion at https://github.com/MarlinFirmware/Marlin/issues/3088.
+
+While there are some good articles and YouTube videos on the subject of Marlin configuration and customization, we realize they are no substitute for comprehensive and robust documentation. So while we get it together, please keep in mind that '''the configuration files themselves will always contain the most up-to-date documentation about configuration options'''. Marlin developers have done a laudable job in these files of explaining (at least in a fuzzy way) what each setting is about, that the potential pitfalls are, and so on. We've also tried to make sure that if you forget something obvious, `SanityCheck.h` will catch it.
 
 === Getting Started ===
 If you've never calibrated a RepRap machine before, here are some links to resources to help get you started:
