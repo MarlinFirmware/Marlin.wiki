@@ -1,12 +1,16 @@
-[[Main Page]]  
-[[Repositories]]  
-[[Branches]]  
-[[Setup]]  
-[[Marlin Configuration]]
-
-[[Contributing]]  
-
+[[Welcome to Marlin|Main Page]]  
+[[Setting Up Marlin|Setup]]  
 [[Features]]  
-[[G Code in Marlin]]  
+[[Configuring Marlin|Marlin Configuration]]
 
+**Reference**  
+[[GCode in Marlin|G Code in Marlin]]  
+
+**Join the Marlin Project**  
+[[Contributing to Marlin|Contributing]]  
+[[Coding Standards]]  
+[[Marlin or MarlinDev?|Repositories]]  
+[[Marlin Branches|Branches]]  
+
+**Marlin 1.2 Development**  
 [[Compiling-MarlinDEV-master]]  
