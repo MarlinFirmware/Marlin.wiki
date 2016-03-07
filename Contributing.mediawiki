@@ -11,24 +11,39 @@ There are many ways that RepRap enthusiasts, owners and builders of 3D printers,
 
 ==== Becoming a Developer ====
 
-To contribute to Marlin, you will need to have a free Github account and make a fork of Marlin under your account. Before making any changes, you should make a new branch based on the Development branch. If you plan to maintain a Marlin fork for a while, you will need to periodically refresh your Development branch to keep it in sync, or you can set an upstream remote you use MarlinFirmware/Development as the basis for all your merging, rebasing, and branch creation.
+To get involved with the latest **cutting-edge development and testing on Version 1.2 and beyond**, make a fork of the [Marlin Development tree](https://github.com/MarlinFirmware/MarlinDev) and then go to the [Marlin Development Wiki](https://github.com/MarlinFirmware/MarlinDev/wiki) for guidance on the new file layout, obtaining the hardware support package, and integrating Marlin with Arduino >= 1.6.7.
 
-==== MarlinFirmware Branches ====
-Marlin now has 3 branches:
-* [https://github.com/MarlinFirmware/Marlin/tree/Development Development]: New features and code changes are sorted out here. This branch may have untested code in it, so please report bugs.
-* [https://github.com/MarlinFirmware/Marlin/tree/Integration Integration]: Features and changes deemed to be bug-free are integrated into this branch as candidates for later release.
-* [https://github.com/MarlinFirmware/Marlin/tree/Release Release]: After a code-freeze period when only bugs are fixed and no new features are added, a release candidate is tagged, and after a public test period with bugs addressed, a full release is tagged.
+Release versions of Marlin periodically exhibit bugs. While you can report a bug in the Issue Queue, if you have any coding skills you also have the option to contribute a patch based on your own fork. Minor releases will be made periodically integrating the best patches.
+
+==== Release Candidates ====
+Occasionally we take the development branch and create a first Release Candidate for public testing. At that point we start tagging <code>RC</code> releases like <code>RC1</code>, <code>RC2</code>, and so on. Under this system the <code>RC</code> branch always points to the latest tagged <code>RC</code> release. The branch <code>RCBugFix</code> is based on the latest release candidate, and then receives new patches that will eventually go into the next <code>RC</code>.
+
+ This wiki describes current and upcoming Release versions of Marlin, currently [Version 1.0.2-1](https://github.com/MarlinFirmware/Marlin/releases/tag/1.0.2-1) and the upcoming [Version 1.1.0](https://github.com/MarlinFirmware/Marlin/releases). Most of the documentation here is still under development. Please pitch in if you see any topic that needs improvement.
+
+## Current Development ##
+To get involved with the latest **cutting-edge development and testing on Version 1.2 and beyond**, head over to the [Marlin Development Wiki](https://github.com/MarlinFirmware/MarlinDev/wiki). There you can find guidance on the new file layout, obtaining the hardware support package, and how to integrate Marlin with Arduino >= 1.6.7.
+
+For information related to **patching current releases and release candidates (beta releases)** see [[Reporting Bugs]] and [[Contributing]] here in this wiki.
+
+To contribute to Marlin, you will need to have a free Github account and make a fork of Marlin under your account. Before making any changes, you should make a new branch based on the MarlinDev/dev branch.
+
+If you plan to maintain a Marlin fork for a while, you will need to periodically refresh your Development branch to keep it in sync, or you can set an upstream remote you use MarlinFirmware/Development as the basis for all your merging, rebasing, and branch creation.
 
 ==== Verify/Compile First ====
 Before you submit any pull request, we ask that you PLEASE test your code, even if the change seems innocuous. We have automated tools to catch compile and link errors, but we would rather not have any commits that break compilation. When creating the pull request, please include the hardware you used for testing and a short synopsis of your testing procedure. Untested pull requests are less likely to be merged, as even slight changes create the risk of breaking the main branch.
 
 ==== Make a Pull Request ====
-If you've implemented a fix or feature in your own Marlin, don't just tell us about it! Test the code, submit a Pull Request, and work with us to get it properly integrated. You should always make a new branch based off the MarlinFirmware/Development upstream before applying changes. Pull requests in a branch named Development may be rejected.
+If you've implemented a fix or feature in your own Marlin, don't just tell us about it! Test the code, submit a Pull Request, and work with us to get it properly integrated.
+
+==== Patching Bugs In Releases ====
+Report issues in release versions in the Issue Queue for this tree. To contribute patches to release versions or release candidates, use the appropriate "BugFix" branch. For example, make PRs against "RCBugFix" for any patches to "RC" and when 1.1.0 is released, we will have a "BugFix-1.1.0" branch). If you need guidance making Pull Requests, first consult the Github documentation and then ask for help.
+
+* '''RCBugFix''': Patches for the latest RC. '''(Don't make PRs against RC!)'''
+* '''BugFix-1.1.0''': Patches for Release 1.1.0
+* '''BugFix-1.0.2''': Patches for Release 1.0.2
+
+==== Contributing New Features ====
+For new features you should make your new feature branch from the MarlinFirmware/MarlinDev tree (See Above). But feel free to implement features for 1.1.x versions of Marlin also, as the code has close parity with 1.2.x development, and later point releases may adopt non-disruptive new features over time into the 1.1.x branch.
 
 ==== Merging Commits ====
-If a pull request has many commits, you should make a new branch and use <code>git rebase -i</code> to combine all your commits into a smaller number, then submit a brand new pull request.
-
-Here's a good trick to combine all the changes in your feature branch into a single commit without worrying about merge:
-
- git checkout Development -b my_feature_clean
- git diff Development origin/my_feature_messy | git apply
+If a pull request has many commits, or if you find you have to patch up mistakes in earlier commits, remember that you can use <code>git rebase -i baseBranch</code> to "fixup" commits into a smaller number, and then when you use <code>git push -f</code> to force-update your "origin" repo it also updates the Pull Request!
