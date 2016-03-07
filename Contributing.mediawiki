@@ -2,7 +2,7 @@ There are many ways that RepRap enthusiasts, owners and builders of 3D printers,
 
 * '''Report Issues'''<br/>The [https://github.com/MarlinFirmware/Marlin/issues Marlin Issue Queue] is the place to get help and make suggestions. The only way that bugs get fixed in Marlin is if we know about them, so don't hesitate to let us know if you have any problems.
 ** '''''Please follow our [[Reporting Bugs|Bug Reporting Guidelines]] when submitting bugs.'''''
-* '''Become a Marlin Tester'''<br/>To get the code tested as widely as possible we rely on volunteers with a wide variety of hardware configurations to test Marlin and help us to certify it as bug-free. If you'd like to help us test the latest cutting-edge code, please [https://github.com/MarlinFirmware/Marlin/issues/1209 tell us about your machine!]
+* '''Become a Marlin Tester'''<br/>To get the code tested as widely as possible we rely on volunteers with a wide variety of hardware configurations to test Marlin and help us to certify it as bug-free. If you'd like to help us test the latest code, please [https://github.com/MarlinFirmware/Marlin/issues/1209 tell us about your machine!]
 * '''Contribute Code'''<br/>If you have reasonable skills with C++, Python, perl, or object-oriented Javascript then you have what it takes to write code for Marlin. The main codebase is written entirely in Embedded C++. Slicers and hosts that work with Marlin are typically coded in Python or perl.
 * '''Write Documentation'''<br/>This wiki is now the central location for all Marlin documentation, and we are just getting started in writing it. If every Marlin user volunteers just a few minutes each day to help with the wiki, the documentation will soon be complete.
 
@@ -11,7 +11,7 @@ There are many ways that RepRap enthusiasts, owners and builders of 3D printers,
 
 == Becoming a Developer ==
 
-To get involved with the latest **cutting-edge development and testing on Version 1.2 and beyond**, make a fork of the [Marlin Development tree](https://github.com/MarlinFirmware/MarlinDev) and then go to the [Marlin Development Wiki](https://github.com/MarlinFirmware/MarlinDev/wiki) for guidance on the new file layout, obtaining the hardware support package, and integrating Marlin with Arduino >= 1.6.7.
+To get involved with the latest **cutting-edge development and testing on Version 1.2 and beyond**, make a fork of the [https://github.com/MarlinFirmware/MarlinDev Marlin Development tree] and then go to the [https://github.com/MarlinFirmware/MarlinDev/wiki Marlin Development Wiki] for guidance on the new file layout, obtaining the hardware support package, and integrating Marlin with Arduino >= 1.6.7.
 
 Release versions of Marlin periodically exhibit bugs. While you can report a bug in the Issue Queue, if you have any coding skills you also have the option to contribute a patch based on your own fork. Minor releases will be made periodically integrating the best patches.
 
@@ -19,13 +19,13 @@ Release versions of Marlin periodically exhibit bugs. While you can report a bug
 Occasionally we take the development branch and create a first Release Candidate for public testing. At that point we start tagging <code>RC</code> releases like <code>RC1</code>, <code>RC2</code>, and so on. Under this system the <code>RC</code> branch always points to the latest tagged <code>RC</code> release. The branch <code>RCBugFix</code> is based on the latest release candidate, and then receives new patches that will eventually go into the next <code>RC</code>.
 
 == Current Development ==
-To get involved with the latest **cutting-edge development and testing on Version 1.2 and beyond**, head over to the [Marlin Development Wiki](https://github.com/MarlinFirmware/MarlinDev/wiki). There you can find guidance on the new file layout, obtaining the hardware support package, and how to integrate Marlin with Arduino >= 1.6.7.
-
-For information related to **patching current releases and release candidates (beta releases)** see [[Reporting Bugs]] and [[Contributing]] here in this wiki.
+To get involved with the latest **cutting-edge development and testing on Version 1.2 and beyond**, head over to the [https://github.com/MarlinFirmware/MarlinDev/wiki Marlin Development Wiki]. There you can find guidance on the new file layout, obtaining the hardware support package, and how to integrate Marlin with Arduino >= 1.6.7.
 
 To contribute to Marlin, you will need to have a free Github account and make a fork of Marlin under your account. Before making any changes, you should make a new branch based on the MarlinDev/dev branch.
 
 If you plan to maintain a Marlin fork for a while, you will need to periodically refresh your Development branch to keep it in sync, or you can set an upstream remote you use MarlinFirmware/Development as the basis for all your merging, rebasing, and branch creation.
+
+For information related to **patching current releases and release candidates (beta releases)** see [[Reporting Bugs]] and [[Contributing]] here in this wiki.
 
 == Verify/Compile First ==
 Before you submit any pull request, we ask that you PLEASE test your code, even if the change seems innocuous. We have automated tools to catch compile and link errors, but we would rather not have any commits that break compilation. When creating the pull request, please include the hardware you used for testing and a short synopsis of your testing procedure. Untested pull requests are less likely to be merged, as even slight changes create the risk of breaking the main branch.
