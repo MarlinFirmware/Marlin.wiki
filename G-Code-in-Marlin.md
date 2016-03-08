@@ -120,7 +120,7 @@ extrude-only move will be classified as retract depending on the direction
  [[M402]] - Raise Z-probe. Note: drives the servo  
  [[M420]] - Enable or disable Mesh Bed Leveling  
  [[M421]] - Set a single Mesh Bed Leveling Z coordinate: X<pos> Y<pos> Z<pos>  
- [[M851]] - Custom M code in Marlin to set/fine tune the z probe offset. (i.e. probe offset = 6.90 mm: M851 Z-6.90, and store with M500 in EEPROM (if enabled))  
+ [[M851]] - Custom M code in Marlin to set/fine tune the z probe offset. (i.e. probe offset = 6.90 mm: use M851 Z-6.90, and store with M500 in EEPROM (if enabled))  
 
 ###Filament Diameter
  [[M404]] - Set (or display) Nominal Filament Diameter in mm: [N<diameter>] (e.g., 3mm or 1.75mm)  
