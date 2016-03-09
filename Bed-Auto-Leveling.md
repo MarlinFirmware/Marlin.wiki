@@ -107,7 +107,7 @@ Note: if you haven't enabled the EEPROM then you need to re-flash the MEGA. If y
 Configure G-start up sequence code of your slicer to include G28, G29. Every print will start with an auto bed leveling.
 
 For example in CURA;
-M190 S{print_bed_temperature} ;Uncomment to add your own bed temperature line
+``M190 S{print_bed_temperature} ;Uncomment to add your own bed temperature line
 M109 S{print_temperature} ;Uncomment to add your own temperature line
 G21        ;metric values
 G90        ;absolute positioning
@@ -121,6 +121,6 @@ G1 F200 E3              ;extrude 3mm of feed stock (prime the printer head)
 G92 E0                  ;zero the extruded length again
 G1 F{travel_speed}
 ;Put printing message on LCD screen
-M117 Printing...
+M117 Printing...``
 
 That's it! Enjoy never having to calibrate your Z endstop or level your bed by hand again!
