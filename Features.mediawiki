@@ -71,7 +71,7 @@ Ideally, your gcode can be completely free of temperature controls, apart from a
 
 ===== EEPROM =====
 
-If you know your PID values, the acceleration and max-velocities of your unique machine, you can set them, and finally store them in the EEPROM.
+If you know your PID values, the acceleration and max-velocities of your unique machine, step rate, z probe offset, you can set them, and finally store them in the EEPROM.
 After each reboot, it will magically load them from EEPROM, independent what your Configuration.h says.
 
 ===== LCD Menu =====
@@ -94,7 +94,7 @@ First *0 will be performed, than *1 and so on. That way, you can heat up or even
 
 ===== Endstop trigger reporting =====
 
-If an endstop is hit while moving towards the endstop, the location at which the firmware thinks that the endstop was triggered is outputed on the serial port.
+If an endstop is hit while moving towards the endstop, the location at which the firmware thinks that the endstop was triggered is send to the serial port.
 This is useful, because the user gets a warning message.
 However, also tools like QTMarlin can use this for finding acceptable combinations of velocity+acceleration.
 
