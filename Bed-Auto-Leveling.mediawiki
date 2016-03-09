@@ -1,4 +1,4 @@
-There are two options for Automatic Bed Leveling. You may choose to use a servo mounted on the X carriage or you may use a sled that mounts on the X axis and can be docked when not in use.
+There are three options for Automatic Bed Leveling. You may choose to use a servo mounted on the X carriage or you may use a sled that mounts on the X axis and can be docked when not in use or use a fixed proximity sensor.
 See the section for each option below for specifics about installation and configuration. Also included are instructions that apply to both options.
 
 = Common Settings =
@@ -22,10 +22,11 @@ X and Y axis travel speed between probes, in mm/min. Bear in mind that really fa
  #define Z_RAISE_BETWEEN_PROBINGS 10
 
 The Z axis is lifted when traveling to the first probe point by Z_RAISE_BEFORE_PROBING value and then lifted when traveling from first to second and second to third point by [[Z_RAISE_BETWEEN_PROBINGS]]. All values are in mm as usual.
+Some members have suggested that lift travel should be as minimum as possible since this influences the accuracy of the measuring.
 
 = Servo Options =
 
-You will probably need to attach a swivel Z-MIN endstop to the extruder. An RC servo does a great job.
+You will probably need to attach a swivel Z-MIN endstop to the extruder (aka Allen key shaped swivel). An RC servo does a great job.
 Check the system working here: http://www.youtube.com/watch?v=3IKMeOYz-1Q (Enable English subtitles)
 Teasing ;-) video: http://www.youtube.com/watch?v=x8eqSQNAyro
 
@@ -52,7 +53,7 @@ Next you need to define the Z endstop (probe) offset from hot-end. My preferred 
  // X and Y-Offset must be Integers!
  #define X_PROBE_OFFSET_FROM_EXTRUDER -24
  #define Y_PROBE_OFFSET_FROM_EXTRUDER 31
- #define Z_PROBE_OFFSET_FROM_EXTRUDER -5.1
+ #define Z_PROBE_OFFSET_FROM_EXTRUDER -5.1 (swivel Allen key switch/head distance. Set it to -0.1 for a fixed proximity switch)
 
 = Sled Option Notes =
 
@@ -84,12 +85,23 @@ Next you need to define the Z probe's offset from the hot end. My preferred meth
 * k) Lower the Z axis in 0.1mm steps until you hear the "click" meaning the mechanical endstop was trigged. You can confirm with the M119 command. Note the position of the Z axis.
 * l) Make a mark on the print bed where the endstop lever has touched the print bed. Raise the Z-axis about 30mm to give yourself some room.
 * m) Now measure the distance from the center point to the endstop impact site along the X and Y axis using the lines drawn previously.
-* n) Fill in the values below. If the endstop mark is in front of the line running left-to-right, use positive values. If it is behind, use negative values. For the Z axis use the value from (k) and subtract 0.1mm.
+* n) Fill in the values below. If the endstop mark is in front of the line running left-to-right, use positive values. If it is behind, use negative values. For the Z axis use the value from (k) and subtract 0.1mm. (Note: you can adjust z probe offset via M851)
 
 For example, suppose you measured the endstop position and it was 20mm to the right of the line running front-to-back, 10mm toward the front of the line running left-to-right, and the value from (k) was 2.85. The values for the defines would be:
 
  #define X_PROBE_OFFSET_FROM_EXTRUDER 20
  #define Y_PROBE_OFFSET_FROM_EXTRUDER 10
  #define Z_PROBE_OFFSET_FROM_EXTRUDER 2.75
+
+Test the auto bed leveling sequence after set up via:
+
+[[G28]] - safe homing and clearing the matrix
+[[G29]] - run the auto bed leveling
+[[G1 Z10]] - move z to 10 mm above the bed and start lowering. 
+
+Does the head hit the bed at z0? If it does before or does not (gap remains), use M119 to read out the height difference between the probed z and actual printer head i.e. 0.2mm. Use M851 to adjust the length Z probe (M851 Z-6.80 if it was -7). Store in EEPROM with M500 and run the sequence G28, G29 again. Is the gap bigger then you adjusted the Z probe offset in the opposite direction. So redo M851, M500. 
+If you cannot get this reliable than it might be an unreliable Z probe which you can test via M48. This test the probe via a series of probings on one spot at the bed and returns the standard deviation (i.e. 0.02mm). 
+
+Note: if you haven't enabled the EEPROM then you need to re-flash the MEGA. If you use a fixed proximity sensor then you can just adjust the height of the sensor to get it adjusted. 
 
 That's it! Enjoy never having to calibrate your Z endstop or level your bed by hand again!
