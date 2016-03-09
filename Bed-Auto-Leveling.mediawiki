@@ -1,5 +1,5 @@
-There are three options for Automatic Bed Leveling. You may choose to use a servo mounted on the X carriage or you may use a sled that mounts on the X axis and can be docked when not in use or use a fixed proximity sensor.
-See the section for each option below for specifics about installation and configuration. Also included are instructions that apply to both options.
+There are three options for Automatic Bed Leveling. You may choose to use a servo mounted on the X carriage or you may use a sled that mounts on the X axis and can be docked when not in use or you may use a fixed proximity sensor.
+See the section for each option below for specifics about installation and configuration. Also included are instructions that apply to both options. The Z probe switch can replace the Z end stop or wired in parallel/series or defined as a separate pin on the Arduino board.
 
 = Common Settings =
 
@@ -97,11 +97,13 @@ Test the auto bed leveling sequence after set up via:
 
 [[G28]] - safe homing and clearing the matrix
 [[G29]] - run the auto bed leveling
-[[G1 Z10]] - move z to 10 mm above the bed and start lowering. 
+[[G1 Z10]] - move z to 10 mm above the bed and start manually lowering via the Pronterface or CURA user interface. 
 
-Does the head hit the bed at z0? If it does before or does not (gap remains), use M119 to read out the height difference between the probed z and actual printer head i.e. 0.2mm. Use M851 to adjust the length Z probe (M851 Z-6.80 if it was -7). Store in EEPROM with M500 and run the sequence G28, G29 again. Is the gap bigger then you adjusted the Z probe offset in the opposite direction. So redo M851, M500. 
-If you cannot get this reliable than it might be an unreliable Z probe which you can test via M48. This test the probe via a series of probings on one spot at the bed and returns the standard deviation (i.e. 0.02mm). 
+Does the head hit the bed at z0? If it does hit the bed before or does not (a gap remains) then use M119 to read out the height difference between the probed z and actual printer head i.e. 0.2mm. Use M851 to adjust the length Z probe (M851 Z-6.80 if it was -7). Store in EEPROM with M500 and repeat the sequence G28, G29 again. Is the gap bigger then you adjusted the Z probe offset in the opposite direction. So redo M851 Z-something, M500 and repeat G28, G29 and measure z at 0. 
+If you cannot get this reliable adjusted than it might be an unreliable Z probe which you can test via M48. This test the probe via a series of probing measurements on one spot at the bed and returns the standard deviation (i.e. 0.02mm). 
 
 Note: if you haven't enabled the EEPROM then you need to re-flash the MEGA. If you use a fixed proximity sensor then you can just adjust the height of the sensor to get it adjusted. 
+
+Configure G-start up sequence code of your slicer to include G28, G29. Every print will start with an auto bed leveling.
 
 That's it! Enjoy never having to calibrate your Z endstop or level your bed by hand again!
