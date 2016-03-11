@@ -1,3 +1,6 @@
+==== DO NOT EDIT ====
+This page has been ported into the new documentation system. Please read [https://github.com/MarlinFirmware/Marlin/issues/3088 #3088] for more information.
+
 ==== Description ====
 Coordinated Movement of specified axes. This command tells the planner to queue a move to a given position <code>X</code> <code>Y</code> <code>Z</code> <code>E</code> with a given feedrate <code>F</code>.
 
