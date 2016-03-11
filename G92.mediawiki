@@ -1,3 +1,6 @@
+==== DO NOT EDIT ====
+This page has been ported into the new documentation system. Please read [https://github.com/MarlinFirmware/Marlin/issues/3088 #3088] for more information.
+
 ==== Description ====
 Set the current position of one or more axes.
 
