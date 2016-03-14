@@ -1,3 +1,5 @@
+'''DO NOT EDIT THIS PAGE'''
+
 Marlin supports a wide variety of 3D printers, including all RAMPS variants, and is adaptable to virtually any Arduino-based electronics through pin-mapping – assigning the right name to each pin.
 
 Several files in the Marlin source code provide hardware support, but the core files supporting electronics are:
