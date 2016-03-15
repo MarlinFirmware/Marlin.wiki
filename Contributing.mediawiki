@@ -1,3 +1,4 @@
+'''DO NOT EDIT -- TRANSFERRED TO NEW WIKI'''
 There are many ways that RepRap enthusiasts, owners and builders of 3D printers, and sprightly startups can contribute to Marlin.
 
 * '''Report Issues'''<br/>The [https://github.com/MarlinFirmware/Marlin/issues Marlin Issue Queue] is the place to get help and make suggestions. The only way that bugs get fixed in Marlin is if we know about them, so don't hesitate to let us know if you have any problems.
