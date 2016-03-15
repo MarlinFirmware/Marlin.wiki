@@ -1,14 +1,14 @@
 [[Welcome to Marlin|DNE Main Page]]  
 [[Setting Up Marlin|Setup]]  
-[[Features]]  
+[[Features|DNE Features]]  
 [[Configuring Marlin|Marlin Configuration]]
 
 **Reference**  
 [[GCode in Marlin|G Code in Marlin]]  
 
 **Join the Marlin Project**  
-[[Contributing to Marlin|Contributing]]  
-[[Coding Standards]]  
+[[Contributing to Marlin|DNE Contributing]]  
+[[Coding Standards|DNE Coding Standards]]  
 [[Marlin or MarlinDev?|Repositories]]  
 [[Marlin Branches|Branches]]  
 
