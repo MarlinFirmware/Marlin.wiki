@@ -1,4 +1,4 @@
-[[Welcome to Marlin|Main Page]]  
+[[Welcome to Marlin|DNE Main Page]]  
 [[Setting Up Marlin|Setup]]  
 [[Features]]  
 [[Configuring Marlin|Marlin Configuration]]
