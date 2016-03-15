@@ -4,7 +4,7 @@
 [[Configuring Marlin|Marlin Configuration]]
 
 **Reference**  
-[[GCode in Marlin|G Code in Marlin]]  
+[[GCode in Marlin|DNE G Code in Marlin]]  
 
 **Join the Marlin Project**  
 [[Contributing to Marlin|DNE Contributing]]  
