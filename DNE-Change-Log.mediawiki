@@ -1,3 +1,5 @@
+'''DO NOT EDIT'''
+
 == Version 1.1 (in Development) ==
 * Reduced code size, depending on your configuration.
 * Danish language.
