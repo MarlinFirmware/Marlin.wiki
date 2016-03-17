@@ -1,3 +1,5 @@
+''' DO NOT EDIT '''
+
 ==== Get the Arduino IDE ====
 * Obtain the latest non-beta Arduino software IDE / toolset from the [http://www.arduino.cc/en/Main/Software Arduino website].
 * Install following the usual procedure for your computer system.
