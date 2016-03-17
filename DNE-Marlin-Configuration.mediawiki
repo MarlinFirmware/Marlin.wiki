@@ -1,3 +1,5 @@
+'''DO NOT EDIT'''
+
 = Introduction =
 Marlin is a huge C++ program, but when it comes to configuring a build of Marlin there are only two files you need to worry about. To configure Marlin for a specific machine, edit or replace <code>Configuration.h</code> and <code>Configuration_adv.h</code> prior to building the binary .hex image or flashing the board. If you have these files from an older version of Marlin, you can usually just drop them in place to build the new version. (Marlin will give warnings about any deprecated options.)
 
