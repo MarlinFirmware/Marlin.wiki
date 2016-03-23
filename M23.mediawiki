@@ -1,12 +1,14 @@
-==== Description ====
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
+
+= Description =
 Select a file on the SD card for reading.
 
-==== Examples ====
+= Examples =
  M23 /MISCEL~1/ARMCHAIR/ARMCHA~1.GCO
  M23 fishnetw.gco
 
-==== Arguments ====
+= Arguments =
  <filename> The full DOS 8.3 path to the file. The path is case-insensitive.
 
-==== Discussion ====
+= Discussion =
 M23 only selects a file for reading, but doesn't start to print it. Use [[M24]] to begin printing.

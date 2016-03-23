@@ -1,11 +1,13 @@
-==== Description ====
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
+
+= Description =
 Probe the bed Z height and enable bed leveling compensation. Requires [[ENABLE_AUTO_BED_LEVELING]] or [[MANUAL_BED_LEVELING]].
 
-==== Examples ====
+= Examples =
  G29    ; Probe the bed using default settings
  G29 P3 ; Probe the bed at 3 x 3 points
 
-==== Arguments ====
+= Arguments =
  E Engage (before) and disengage the probe (after) each point.
  
  P  Size of the grid that will be probed (P x P points). Requires AUTO_BED_LEVELING_GRID.
@@ -25,7 +27,7 @@ Probe the bed Z height and enable bed leveling compensation. Requires [[ENABLE_A
  L  Set the Left limit of the probing grid. Requires AUTO_BED_LEVELING_GRID.
  R  Set the Right limit of the probing grid. Requires AUTO_BED_LEVELING_GRID.
 
-==== Discussion ====
+= Discussion =
 There is no standard bed leveling, so this command will behave differently depending on the Marlin configuration options.
 
 ==== Notes ====

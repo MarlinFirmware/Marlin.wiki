@@ -1,11 +1,13 @@
-==== Description ====
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
+
+= Description =
 Start printing another G-Code file and resume after finishing. A way to include G-Code files in other G-Code files.
 
-==== Examples ====
+= Examples =
  M32 !/MISCEL~1/ARMCHAIR/ARMCHA~1.GCO#
  M32 S1226 !fishnetw.gco#
 
-==== Arguments ====
+= Arguments =
  S<position>
  <filename> The full DOS 8.3 path to the file. The path is case-insensitive.
 

@@ -1,10 +1,12 @@
-==== Description ====
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
+
+= Description =
 Pause an ongoing SD print. If nothing is being printed this does nothing.
 
-==== Example ====
+= Example =
  M25
 
-==== Discussion ====
+= Discussion =
 M25 pauses SD card printing, but doesn't immediately pause movement. Any movements still in the planner buffer from previous commands will continue. (Marlin 1.0.3)
 
 ==== Notes ====

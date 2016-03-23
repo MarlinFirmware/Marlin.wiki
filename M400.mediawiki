@@ -1,11 +1,10 @@
-==== DO NOT EDIT ====
-This page has been ported into the new documentation system. Please read [https://github.com/MarlinFirmware/Marlin/issues/3088 #3088] for more information.
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
 
-==== Description ====
+= Description =
 Wait for all moves to finish.
 
-==== Example ====
+= Example =
  M400
 
-==== Discussion ====
+= Discussion =
 <code>M400</code> is used to keep the next command from execution until the printer finishes all movement (i.e., the planner queue is empty). This command should rarely be needed for normal printing, but it can be useful as a workaround for badly-behaved commands, or to ensure that a command definitely happens in sequence with movement. This should be used sparingly because it can cause a small pause, potentially affecting print quality.

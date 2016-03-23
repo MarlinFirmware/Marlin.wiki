@@ -1,12 +1,14 @@
-==== Description ====
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
+
+= Description =
 Delete a file on the SD card.
 
-==== Examples ====
+= Examples =
  M30 /MISCEL~1/ARMCHAIR/ARMCHA~1.GCO
  M30 auto0.g
 
-==== Arguments ====
+= Arguments =
  <filepath> The full DOS 8.3 path to the file. The path is case-insensitive.
 
-==== Discussion ====
+= Discussion =
 M30 immediately deletes the file. Use with caution.

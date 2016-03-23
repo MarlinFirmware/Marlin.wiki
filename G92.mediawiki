@@ -1,14 +1,13 @@
-==== DO NOT EDIT ====
-This page has been ported into the new documentation system. Please read [https://github.com/MarlinFirmware/Marlin/issues/3088 #3088] for more information.
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
 
-==== Description ====
+= Description =
 Set the current position of one or more axes.
 
-==== Examples ====
+= Examples =
  G92 X10      ; Set the X position to 10
  G92 X0 Y0 Z0 ; Make the current position the home position
 
-==== Arguments ====
+= Arguments =
  X<mm> A coordinate on the X axis
  Y<mm> A coordinate on the Y axis 
  Z<mm> A coordinate on the Z axis

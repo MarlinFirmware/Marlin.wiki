@@ -1,21 +1,23 @@
-==== Description ====
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
+
+= Description =
 Home one or more axes.
 
-==== Examples ====
+= Examples =
  G28     ; Home X, Y, and Z axes
  G28 XYZ ; Same as G28
  G28 X   ; Home the X axis only
  G28 X0  ; Same as G28 X
  G28 XY  ; Home X and Y axes
 
-==== Arguments ====
+= Arguments =
  X Home the X axis
  Y Home the Y axis
  Z Home the Z axis
 
 If no arguments are given, all axes will be homed.
 
-==== Discussion ====
+= Discussion =
 Homing is used to establish the current position of an axis by moving it towards an endstop switch at a known position. When the endstop switch is triggered, Marlin sets the current position of the axis to the endstop position.
 
 ==== Notes ====

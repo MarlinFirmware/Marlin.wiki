@@ -1,14 +1,13 @@
-==== DO NOT EDIT ====
-This page has been ported into the new documentation system. Please read [https://github.com/MarlinFirmware/Marlin/issues/3088 #3088] for more information.
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
 
-==== Description ====
+= Description =
 Dwell pauses the command queue, and waits for a given period of time.
 
-==== Arguments ====
+= Arguments =
  S<sec> Amount of time (in seconds) to dwell
  P<ms>  Amount of time (in milliseconds) to dwell
 
-==== Example ====
+= Example =
  G4 P500 ; Dwell for 1/2 second
 
 ==== Notes ====

@@ -1,13 +1,15 @@
-==== Description ====
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
+
+= Description =
 Set the state of the [[ABORT_ON_ENDSTOP_HIT_FEATURE_ENABLED|Abort on Endstop Hit]] flag.
 
-==== Example ====
+= Example =
  M540 S1
 
-==== Arguments ====
+= Arguments =
  S<bool> The new state of the endstop abort flag, 0=Off, 1=On
 
-==== Discussion ====
+= Discussion =
 Normally when printing from SD an axis can hit an endstop and the print will continue. Set this flag if you prefer to stop the print if an endstop is hit.
 
 ==== Notes ====

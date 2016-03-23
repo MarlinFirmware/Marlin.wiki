@@ -1,10 +1,12 @@
-==== Description ====
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
+
+= Description =
 Print the current SD file position.
 
-==== Example ====
+= Example =
  M27
  
  '''SD printing byte 1242/23928'''
 
-==== Description ====
+= Description =
 The file must have been opened for reading with [[M23]] or writing with [[M28]].

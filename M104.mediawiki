@@ -1,12 +1,14 @@
-==== Description ====
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
+
+= Description =
 Set the target temperature for a hotend.
-==== Example ====
+= Example =
  M104 S190 ; Set the current extruder's hotend temperature
  M104 T1 S220 ; Set the hotend temperature for Extruder 1
-==== Arguments ====
+= Arguments =
  S<celsius> Required. The temperature to set.
  T<target>  An optional extruder number.
-==== Discussion ====
+= Discussion =
 M104 changes the target temperature for an extruder's hotend. Unlike the [[M109]] command, it will not wait for the temperature to be reached before proceeding with the next command.
 ==== Notes ====
 * Use [[M109]] to wait for the target temperature to be reached. [[M109]] can also be used to set the temperature, obviating the need for this command during a print job.

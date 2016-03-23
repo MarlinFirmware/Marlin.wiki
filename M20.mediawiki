@@ -1,7 +1,9 @@
-==== Description ====
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
+
+= Description =
 Print the contents of the SD card to serial output. Files and folders deeper than the [[MAX_DIR_DEPTH]] setting will not be listed.
 
-==== Example ====
+= Example =
  M20
 This command produces output in DOS filename format similar to:
  CHRYSL~1.GCO
@@ -25,7 +27,7 @@ This command produces output in DOS filename format similar to:
  /MISCEL~1/HEADPH~1/PHONEC~1.GCO
  /MISCEL~1/HEADPH~1/PHONEC~2.GCO
 
-==== Discussion ====
+= Discussion =
 M20 prints a listing of all files on the SD card in the machine to the serial output with their full DOS 8.3 paths. (Currently there is no method to obtain FAT32 long filenames through GCode.)
 
 ==== Notes ====

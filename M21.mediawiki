@@ -1,10 +1,12 @@
-==== Description ====
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
+
+= Description =
 Initialize the SD card reader.
 
-==== Example ====
+= Example =
  M21
 
-==== Discussion ====
+= Discussion =
 M21 attempts to initialize the SD card reader, find a volume on the card, and open the root of the volume. If it succeeds then it makes the card available for reading and printing.
 
 This command is usually used to re-initialize an SD card reader that doesn't have an auto detect switch, or to wake up an SD card reader that has stopped responding.

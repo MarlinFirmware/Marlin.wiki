@@ -1,12 +1,12 @@
-==== DO NOT EDIT ====
-This page has been ported into the new documentation system. Please read [https://github.com/MarlinFirmware/Marlin/issues/3088 #3088] for more information.
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
 
+= Description =
 Resume after an error Stop.
 
-==== Examples ====
+= Examples =
  M999
 
-==== Discussion ====
+= Discussion =
 Marlin may do an emergency stop under a couple of circumstances:
 * A dangerous temperature condition occurred, so the print was aborted and heaters disabled
 * A servo probe failed to engage or stow

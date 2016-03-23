@@ -1,10 +1,12 @@
-==== Description ====
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
+
+= Description =
 Turn on the power supply. Requires the [[POWER_SUPPLY]] option.
 
-==== Example ====
+= Example =
  M80
 
-==== Discussion ====
+= Discussion =
 This command turns on the high voltage (usually 12V) power supply used for motors, hot ends, and the heated bed. ATX power supply units and some other power supplies include a lead that acts as a switch to turn the power supply on (or off) when connected to ground. These power-switch leads can be connected to pins on the controller board to turn the voltage on and off with software control.
 
 ==== Notes ====

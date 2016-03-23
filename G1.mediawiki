@@ -1,20 +1,19 @@
-==== DO NOT EDIT ====
-This page has been ported into the new documentation system. Please read [https://github.com/MarlinFirmware/Marlin/issues/3088 #3088] for more information.
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
 
-==== Description ====
+= Description =
 Coordinated Movement of specified axes. This command tells the planner to queue a move to a given position <code>X</code> <code>Y</code> <code>Z</code> <code>E</code> with a given feedrate <code>F</code>.
 
-==== Example ====
+= Example =
  G1 X10 Y11.5 E112.11 F5000
 
-==== Arguments ====
+= Arguments =
  X<mm> A coordinate on the X axis
  Y<mm> A coordinate on the Y axis 
  Z<mm> A coordinate on the Z axis
  E<mm> A coordinate on the E axis
  F<mm/m> A maximum movement rate. The actual rate may be attenuated, scaled, accelerated, and decelerated over time.
 
-==== Discussion ====
+= Discussion =
 G1 is used for all coordinated movement. The effect of G1 is to simply add a move to the queue. The move itself will happen at some point in the future. All the specified axes will move simultaneously to arrive at the given coordinates at the same time using linear interpolation. The speed may change over time following an acceleration curve, according to the acceleration and jerk settings of the given axes.
 
 ==== Notes ====

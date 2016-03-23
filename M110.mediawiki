@@ -1,17 +1,19 @@
-==== Description ====
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
+
+= Description =
 Set the current Line Number.
 
-==== Examples ====
+= Examples =
  N500 M110      ; Set the Line Number to 500 (short form, checksum required)
  N123 M110 N500 ; Set the Line Number to 500 (long form, checksum required)
  M110 N500      ; Set the Line Number to 500 (short form, no checksum required)
 
-==== Arguments ====
+= Arguments =
  N<num> The new Line Number
 
 If no arguments are given, the Line Number will be set to the Line Number in the <code>N</code> prefix.
 
-==== Discussion ====
+= Discussion =
 Commands sent by host software during a printing session can optionally include a line number and a checksum that Marlin will check for validity. This allows hosts to catch communication errors and retry commands that don't get through. Usually the Line Number starts at 1 and continues sequentially, but if a host is resuming a print job or combining jobs it could start or continue at any point in the sequence. This command allows the Line Number to be set to a new value in such cases.
 
 ==== Notes ====

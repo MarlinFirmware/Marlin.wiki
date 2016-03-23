@@ -1,8 +1,10 @@
-==== Description ====
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
+
+= Description =
 Start printing the file selected with [[M23]].
 
-==== Example ====
+= Example =
  M24
 
-==== Description ====
+= Description =
 M24 begins printing the file that has been selected and opened with [[M23]]. If no file has been selected M24 does nothing.

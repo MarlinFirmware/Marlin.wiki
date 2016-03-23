@@ -1,14 +1,16 @@
-==== Description ====
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
+
+= Description =
 Print current settings to the serial output. Use <code>S0</code> for plain G-code output that can be run to restore all settings.
 
-==== Examples ====
+= Examples =
  M503    ; Print current settings
  M503 S0 ; Print current settings as replayable G-code
 
-==== Arguments ====
+= Arguments =
  S<flag> S0 to display minimal G-code output.
 
-==== Discussion ====
+= Discussion =
 This command displays the current value of all the parameters which can be stored in EEPROM. These are not the settings stored in EEPROM! Use [[M500]] to store these settings in EEPROM.
 
 ==== Notes ====

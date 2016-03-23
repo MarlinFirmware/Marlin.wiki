@@ -1,7 +1,9 @@
-==== Description ====
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
+
+= Description =
 Enable all stepper motors.
 
-==== Example ====
+= Example =
  M17
 
 ==== Notes ====

@@ -1,3 +1,5 @@
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
+
 = Description =
 Directly change a hardware pin's state. If no pin is specified, the LED pin is assumed.
 = Example =

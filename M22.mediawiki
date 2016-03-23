@@ -1,10 +1,12 @@
-==== Description ====
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
+
+= Description =
 Release the SD card.
 
-==== Example ====
+= Example =
  M22
 
-==== Discussion ====
+= Discussion =
 M22 tells the firmware to make the card reader unavailable for reading and printing.
 
 ==== Notes ====

@@ -1,10 +1,12 @@
-==== Description ====
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
+
+= Description =
 Set the current SD file read/write position in bytes. If no file is open this does nothing.
 
-==== Example ====
+= Example =
  M26 S12345
 
-==== Discussion ====
+= Discussion =
 M26 sets the next position to start reading or writing. The file must have been selected to read with [[M23]] or to write with [[M28]].
 
 ==== Notes ====

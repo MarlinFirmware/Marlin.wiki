@@ -1,11 +1,13 @@
-==== Description ====
+'''''DO NOT EDIT THIS PAGE. The wiki is being ported to a new documentation system.<br/>Please see [https://github.com/MarlinFirmware/Marlin/issues/3088 Issue #3088 "New Documentation"] for more information.'''''
+
+= Description =
 Open a new or existing file on the SD card for writing.
 
-==== Example ====
+= Example =
  M28 path/to/newfile.gco
 
-==== Arguments ====
+= Arguments =
  <filename> The full DOS 8.3 path to the file. The actual path will be saved in upper-case.
 
-==== Description ====
+= Description =
 M28 creates a file for writing. All commands sent until the next [[M29]] will be ignored by the parser and written to the file. [[M29]] finishes and closes the file.
