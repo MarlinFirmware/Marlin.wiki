@@ -48,6 +48,7 @@ We have two different technologies for the displays:
   * eu    Basque-Euskera
   * cn    Chinese
   * jp    Japanese (Katakana)
+  * cz    Czech
 
 
 ## The Problem
@@ -136,9 +137,9 @@ We have two different technologies for the displays:
 ## User Instructions
    Define your hardware and the wanted language in 'Configuration.h'.
    To find out what charset your hardware is, define language 'test' and compile. In the menu you will see two lines from the upper half of the charset.
-   * DISPLAY_CHARSET_HD44780_JAPAN   locks like "バパヒビピフブプヘベペホボポマミ"
-   * DISPLAY_CHARSET_HD44780_WESTERN locks like "ÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞß"
-   * DISPLAY_CHARSET_HD44780_CYRILIC locks like "РСТУФХЦЧШЩЪЫЬЭЮЯ"
+   * DISPLAY_CHARSET_HD44780_JAPAN   looks like "バパヒビピフブプヘベペホボポマミ"
+   * DISPLAY_CHARSET_HD44780_WESTERN looks like "ÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞß"
+   * DISPLAY_CHARSET_HD44780_CYRILIC looks like "РСТУФХЦЧШЩЪЫЬЭЮЯ"
 
    If you get an error about missing mappers during compilation - lie about your displays hardware font to see at lest some garbage, or select an other language.
    
