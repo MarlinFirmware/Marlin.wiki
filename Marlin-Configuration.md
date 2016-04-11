@@ -34,6 +34,8 @@ For those who're using sanguino board paired with arduino ide 1.6.8, to add sang
 
 `https://raw.githubusercontent.com/Lauszus/Sanguino/master/package_lauszus_sanguino_index.json`
 
+After adding the above URL, kindly go to `Tools > Boards > Boards Manager` then install Sanguino from the list. Internet connection required.
+
 Credit goes to dustreprap located at  : http://dustsreprap.blogspot.my/2015/06/better-way-to-install-sanguino-in.html
 ***
 ```cpp
