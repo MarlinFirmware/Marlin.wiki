@@ -1,13 +1,14 @@
-## BOARD
+Author: Sarf2k4
 
+# Board
+## Setting Author
 ```cpp
 #define STRING_CONFIG_H_AUTHOR "(none, default config)"
 ```
-
 This is basically just to show who made the changes to the current firmware settings, this also can be a reference if you're having several config types or marlin versions. This will be displayed when you connect to the board like Pronterface.
 
-
 ***
+## Board Type
 ```cpp
 #define MOTHERBOARD BOARD_RAMPS_14_EFB
 ```
@@ -26,9 +27,7 @@ BOARD_SANGUINOLOLU_12   // Sanguinololu 1.2 and above
 BOARD_MELZI             // Melzi
 BOARD_RUMBA             // Rumba
 BOARD_RAMBO             // Rambo
-
 ```
-
 NOTE:
 For those who're using sanguino board paired with arduino ide 1.6.8, to add sanguino board to the board list, kindly go to `File>Preference>Additional Boards Manager URLs`, add the link below
 
@@ -41,40 +40,38 @@ Credit goes to dustreprap located at  : http://dustsreprap.blogspot.my/2015/06/b
 ```cpp
 #define CUSTOM_MACHINE_NAME "3D Printer"
 ```
-
 This is the name of your printer for example setting to delta would display "delta ready" after the printer has been turned on
 
 ***
+## UUID
 ```cpp
 #define MACHINE_UUID "00000000-0000-0000-0000-000000000000"
 ```
 A unique ID for your 3D printer, it is almost like a MAC Address and can be generated from here http://www.uuidgenerator.net/version4
 
 ***
+## Extruder
 ```cpp
 #define EXTRUDERS 1
 ```
-
 This defines how many extruders you have for your 3d printer model.
 
-If you have more than one extruder, uncomment below codes
-
+If you have more than one extruder, uncomment codes below
 ```cpp
 //#define EXTRUDER_OFFSET_X {0.0, 20.00}
 //#define EXTRUDER_OFFSET_Y {0.0, 5.00}
 ```
-
 As for more than 2 extruder at once, I'm not sure hwo to set them up.
 
 ***
+## Power Supply
 ```cpp
 #define POWER_SUPPLY 1
 ```
-
 What power supply you're using. ATX;1 or X-Box 360;2. If you're using LED Strip power supply, just use 1
 ***
-
-## Thermal Settings
+# Thermal Settings
+## Thermistor
 ```cpp
 #define TEMP_SENSOR_0 5 //This is your main extruder
 #define TEMP_SENSOR_1 0
@@ -87,6 +84,7 @@ These are the profile of your thermistors. Generic profile are often "1" which i
 This is crucial to ensure exact temperature measurement. If you're unsure, just use 100k thermistor for `temp_sensor` and `temp_sensor_bed`
 
 ***
+## Temperature Range
 ```cpp
 #define HEATER_0_MINTEMP 5
 #define HEATER_1_MINTEMP 5
@@ -111,7 +109,7 @@ Maximum temperature for these heating element. If marlin reads the temperature p
 
 ***
 
-PID
+## PID
 
 This is a setting to ensure stable temperature on your hotend and heated bed. Marlin will try to hit the target temperature based on the PID values. This is very important for hotends so that it won't overshoot when trying to reach the temperature and during printing
 
@@ -121,12 +119,15 @@ The target temperature during auto tune process is your highest target temperatu
 
 More detailed info about what PID are here https://en.wikipedia.org/wiki/PID_controller
 
+***
+## Extrusion Safety
 ```cpp
 #define EXTRUDE_MINTEMP 170
 ```
 
 This will prevent the extruder motor from moving if the hotend temperature is less than 170'c.
 ***
+# Thermal Runaway Protection
 ```cpp
 // #define THERMAL_PROTECTION_HOTENDS // Enable thermal protection for all extruders
 // #define THERMAL_PROTECTION_BED     // Enable thermal protection for the heated bed
@@ -142,6 +143,8 @@ How it works is; target temperature at 190'c, after reaching 190'c this protecti
 The config of these parameters can be found in "configuration_adv.h" file.
 
 ***
+# Mechanical
+## Special Machines
 ```cpp
 // Uncomment this option to enable CoreXY kinematics
 //#define COREXY
@@ -153,6 +156,7 @@ The config of these parameters can be found in "configuration_adv.h" file.
 These are for special type of machines and configurations because they uses different types of algorithms to move around. If you're using prusa, mendel, airwolf, or basically a cartesian based printer, as well as nema based stepper motor, leave these commented
 
 ***
+## Endstops
 ```cpp
 const bool X_MIN_ENDSTOP_INVERTING = false; // set to true to invert the logic of the endstop.
 const bool Y_MIN_ENDSTOP_INVERTING = false; // set to true to invert the logic of the endstop.
@@ -177,7 +181,6 @@ Another way is to change between these `#define Z_MIN_PROBE_PIN  32`, `#define Z
 ```cpp
 #define Z_MIN_PROBE_USES_Z_MIN_ENDSTOP_PIN
 ```
-
 This however uses single switch for your z axis only. If you only want to use z probe for everything related to homing and bed leveling, enable this option. Note that either one of them can be enabled at a time. 
 
 Note to dev; Please make the comment explanation much simpler or the define variable, it's so confusing that reading it again can took me 1-5 minutes to figure out 
@@ -185,10 +188,10 @@ Note to dev; Please make the comment explanation much simpler or the define vari
 ```cpp
 //#define DISABLE_Z_MIN_PROBE_ENDSTOP
 ```
-
 This typically disables your probe feature. Only applicable to `//#define Z_MIN_PROBE_ENDSTOP` enabled
 
 ***
+## Motor Movement
 ```cpp
 #define INVERT_X_DIR true
 #define INVERT_Y_DIR false
@@ -198,11 +201,10 @@ This typically disables your probe feature. Only applicable to `//#define Z_MIN_
 #define INVERT_E2_DIR false
 #define INVERT_E3_DIR false
 ```
-
 These inverts the motor movement for each axis. Usually flipping the connector will be okay but if that's such a hassle, just invert these without the need to fiddle with your electronic.
 
 ***
-
+## Axis Homing
 ```cpp
 //#define MIN_Z_HEIGHT_FOR_HOMING 4 
 ```
@@ -232,15 +234,15 @@ These are one of the safety features that prevents manual movement exceeding the
 Usually the `MIN_POS` are left at 0 value and `MAX_POS` depends on your maximum travel. Setting this too high would risk the printer's carriage crashing to each ends. This needs to be set in conjunctin with home offset eeprom variable to work properly. If you don't want to set using eeprom, you can fiddle with `MIN_POS` value above as a substitute to eeprom's Home Offset.
 
 ***
+## Filament Runout Sensor
 ```cpp
 //#define FILAMENT_RUNOUT_SENSOR
 ```
-
 This one is optional yet cool feature to have. An extra endstop switch is required to detect if the filament is present or not and the switch usually in normally closed/open state when the filament is present. If filament ran out, M600 command will be issued immediately.
 
 ***
-##Bed Leveling
-
+# Bed Leveling
+## Mesh/Manual Bed Leveling
 ```cpp
 //#define MESH_BED_LEVELING
 ```
@@ -248,11 +250,14 @@ Bed elevation are not equal and the bed shape might be a bow shaped in the middl
 
 Enable `//#define MANUAL_BED_LEVELING` to access mesh bed leveling option from lcd panel.
 ***
+## Auto Bed Leveling
 ```cpp
 #define AUTO_BED_LEVELING_FEATURE
 ```
 If you want to use auto bed leveling feature, enable this. This works almost like mesh bed leveling except it will be done automatically. The command to do bed leveling squence is G29 after G28 has been issued.
 
+***
+### Grid
 ```cpp
 #define AUTO_BED_LEVELING_GRID
 ```
@@ -271,6 +276,8 @@ These specifies min and max position for grid matrix on your bed.
 ```
 This option will tell marlin what is the probing resolution would be, 2 and 3 are often used. These value will be squared, E.g using 2 will probe 4 points, using 4 will probe 16 points.
 
+***
+### 3-Point
 ```cpp
 #define ABL_PROBE_PT_1_X 15
 #define ABL_PROBE_PT_1_Y 180
@@ -281,6 +288,8 @@ This option will tell marlin what is the probing resolution would be, 2 and 3 ar
 ```
 These are the option for 3-point probing by specifying each one of their coordinates on XY plane
 
+***
+### Offsets
 ```cpp
 #define X_PROBE_OFFSET_FROM_EXTRUDER -44  // X offset: -left  [of the nozzle] +right
 #define Y_PROBE_OFFSET_FROM_EXTRUDER -8  // Y offset: -front [of the nozzle] +behind
@@ -288,6 +297,8 @@ These are the option for 3-point probing by specifying each one of their coordin
 ```
 This is the position of your probe from your nozzle. 
 
+***
+### Procedure
 ```cpp
 #define Z_RAISE_BEFORE_PROBING 15   // How much the Z axis will be raised before traveling to the first probing point.
 #define Z_RAISE_BETWEEN_PROBINGS 5  // How much the Z axis will be raised when traveling from between next probing points.
@@ -300,6 +311,8 @@ When the G29 command has been issued, z axis will move between these values. Thi
 ```
 This one is for custom script, each command are divided with `\n` (Newline) and executed after G29 are done
 
+***
+### Probe Type
 ```cpp
 #define FIX_MOUNTED_PROBE
 ```
@@ -310,26 +323,41 @@ This in theory are for proximity sensors. Since using proximity sensors are fixe
 ```
 This is almost the same like proximity sensors where there are another carriage that are meant for the sensor. The x carriage will move to the sled and latch itself to bring the sled for probing process, then when it is done the sled will be parked again. Default: Disabled
 
+***
+### Probe Safety
 ```cpp
 #define Z_SAFE_HOMING
 ```
 This avoids the risk of z probe going out of the bed when homing all of the axis especially when it is the z axis's turn to home. This will bring the z axis probe into the middle of the bed then wil do the z homing to find z position. Disable this `#define Z_SAFE_HOMING` if you're using more tan 1 z axis sensor (probes and switch) and enable this`#define Z_MIN_PROBE_USES_Z_MIN_ENDSTOP_PIN` if you want to have your printer head to be parked outside of the printing area. These will work together where usign the G28 command will not going to use the z-probe while using the G29 will use the z-probe instead of the default z min switch. If `#define Z_SAFE_HOMING` is enabled, then the z min switch will never be triggered since the head will always move to the center of the bed area.
 
 ***
-##Movement
-
+# Movement
+## Homing Speed
 ```cpp
 #define HOMING_FEEDRATE {50*45, 50*45, 4*45, 0}
 ```
 These are the homing speed when doing auto home and auto bed leveling. It is advisable not to use high value to achieve better accuracies.
 
+***
+## Steps/mm
 ```cpp
 #define DEFAULT_AXIS_STEPS_PER_UNIT   {78.74, 78.74, 2560, 95}
 ```
 This is the most crucial setting for your settings. These will determine the printer head will move according to the specified distance/location or not. The value above (X, Y, Z, E) are the default value for (20 tooth gt2 pulley, M10 metric threaded rods, mk8 extruder style) and based on A4899 stepstick. 
 Do note that if youre using DRV8825, these values had to be doubled; A4899 = 1/16 step, DRV8825 = 1/32 step
-You should go to this site to calculate the steps
+You should go to `http://prusaprinters.org/calculator/` to calculate the steps 
 
+Some presets to get you started (1/16 microstepping)
+```
+Type							|	Steps/mm
+================================|==============
+GT2 20T Pulley					|	78.74
+M10 Metric Threaded Rod			|	2560
+Standard MK8 Extruder Set		|	95
+T8 Acme Rod						|	406
+```
+***
+## Acceleration
 ```cpp
 #define DEFAULT_ACCELERATION          1000    // X, Y, Z and E acceleration in mm/s^2 for printing moves
 #define DEFAULT_RETRACT_ACCELERATION  2000    // E acceleration in mm/s^2 for retracts
@@ -343,8 +371,8 @@ These are the default acceleration when movement such as `G0 x20` without `F` ar
 Jerk works in conjunction with acceleration above. Both of acceleration and jerk will affect your print quality too especially cube and round shape.
 
 ***
-##Additional Features
-
+# Additional Features
+## EEPROM
 ```cpp
 #define EEPROM_SETTINGS
 ```
@@ -357,7 +385,7 @@ M501 - Load/read the saved setting (not from config.h)
 M502 - Loads the setting from config.h (this are not saved to the eeeprom by default)
 ```
 ***
-
+## Preheat Presets
 ```cpp
 #define PLA_PREHEAT_HOTEND_TEMP 180
 #define PLA_PREHEAT_HPB_TEMP 70
@@ -371,31 +399,97 @@ M502 - Loads the setting from config.h (this are not saved to the eeeprom by def
 These are preset when you want to preheat your hotend/bed before printing without the need of going through control>temperature. These option are accessible from Prepare>Preheat ABS/PLA
 
 ***
-##LCD and SD
+# LCD and SD
+## Language
 ```cpp
 #define LANGUAGE_INCLUDE GENERATE_LANGUAGE_INCLUDE(en)
 ```
 This will translate marlin into your preferred language, check language.h for more info
-
+***
+## Additional Hardware Support
 ```cpp
 #define SDSUPPORT // Enable SD Card Support in Hardware Console
 ```
 If you're using SD printing either from lcd or sdcard module plugged onto your board directly, enable this. Else SD card/printing will not be supported
-
+***
+## LCD Type
 ```cpp
 #define REPRAP_DISCOUNT_SMART_CONTROLLER
 ```
 The above is to be enabled if you're using Reprap Discount Smart Controller, typically has 20 x 4 lcd panel
 
 ```cpp
-//#define REPRAP_DISCOUNT_FULL_GRAPHIC_SMART_CONTROLLER
+#define REPRAP_DISCOUNT_FULL_GRAPHIC_SMART_CONTROLLER
 ```
 This one if you're using a full graphic type typically has 128 x 64 pixels.
 
 Do enable the one that suits to your lcd panel, using incorrect option would not display anything
 
+The above LCD type are commonly used, the rest of the other LCD panel are listed in `configuration.h` file
 ***
-##Servo
+# Servo
 ```cpp
 #define NUM_SERVOS 1 // Servo index starts with 0 for M280 command
 ```
+Will tell marlin how many servos you will be using. Enable this to enable servo functionality else servo control will not work
+***
+## Servo Placement and Angle
+```cpp
+//#define X_ENDSTOP_SERVO_NR 1
+//#define Y_ENDSTOP_SERVO_NR 2
+#define Z_ENDSTOP_SERVO_NR 0
+#define SERVO_ENDSTOP_ANGLES {{0,0}, {0,0}, {12,90}} // X,Y,Z Axis Extend and Retract angles
+```
+This defines the servo location and extend/retract angle values. To find the value, you have to play with M280 command several time to get the right extend/retract angles that suits your needs
+***
+## Servo Deactivation
+```cpp
+#define DEACTIVATE_SERVOS_AFTER_MOVE
+
+#if ENABLED(DEACTIVATE_SERVOS_AFTER_MOVE)
+  #define SERVO_DEACTIVATION_DELAY 1250
+#endif
+```
+This is to deactivate the servo after movement. This is recommended to be enabled to avoid interference when marlin tries to hold the servo even on retract position. This is due to high amperage generated by the extruder motor wiring during movement (printing) and cause the servo gone mad or moves on its own when it wasn't supposed to.
+
+Use a value with a margin so that servo able to move the probe to its position before deactivation.
+
+***
+# Filament Sensor
+
+```cpp
+//#define FILAMENT_WIDTH_SENSOR
+```
+This if you have filament width sensor `http://www.thingiverse.com/thing:454584`. This eliminates the need of doign flow rate calibration and marlin will adjust the flow rate according to the sensed filament width
+
+```cpp
+#define DEFAULT_NOMINAL_FILAMENT_DIA 3.00
+```
+Set to the value that the typical filament diameter size. If you're typically using 1.75 and physically measured the filament at 1.70, just put 1.75. Marlin will compensate the diameter automatically. Same goes for 3.00mm as well
+
+```cpp
+#define FILAMENT_SENSOR_EXTRUDER_NUM 0
+```
+Filament sensor used on which extruder
+
+```cpp
+#define MEASUREMENT_DELAY_CM        14
+```
+Distance from the filament width sensor to the middle of the barrel (or middle of the heater block)
+NOTE TO DEV: Can you clarify on this one either it is in the middle of the heatbreak or the heater block?
+
+```cpp
+#define MEASURED_UPPER_LIMIT         3.30  //upper limit factor used for sensor reading validation in mm
+#define MEASURED_LOWER_LIMIT         1.90  //lower limit factor for sensor reading validation in mm
+```
+The range of your filament width. Set them according to your filament preferences. Above value are for 3mm while 1.75mm should be ranging from 1.60 to 1.90 (theoretically).
+
+```cpp
+#define MAX_MEASUREMENT_DELAY       20
+```
+This defines the maximum memory allocated to be used in conjunction with `#define MEASUREMENT_DELAY_CM        14` and the value must be larger than `#define MEASUREMENT_DELAY_CM        14`. Avoid setting this too high to reduce RAM usage
+
+```cpp
+#define FILAMENT_LCD_DISPLAY
+```
+Displays the measured filament data on the lcd screen instead of just a static status.
