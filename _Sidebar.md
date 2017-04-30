@@ -7,7 +7,7 @@
 [[GCode in Marlin|DNE G Code in Marlin]]  
 
 **Join the Marlin Project**  
-[[Contributing to Marlin|DNE Contributing]]  
+[[Contributing to Marlin]]  
 
 **Marlin 1.2 Development**  
 [[Compiling-MarlinDEV-master]]  
