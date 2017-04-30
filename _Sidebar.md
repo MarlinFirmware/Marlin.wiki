@@ -8,6 +8,3 @@
 
 **Join the Marlin Project**  
 [[Contributing to Marlin]]  
-
-**Marlin 1.2 Development**  
-[[Compiling-MarlinDEV-master]]  
