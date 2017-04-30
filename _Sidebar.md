@@ -8,9 +8,6 @@
 
 **Join the Marlin Project**  
 [[Contributing to Marlin|DNE Contributing]]  
-[[Coding Standards|DNE Coding Standards]]  
-[[Marlin or MarlinDev?|Repositories]]  
-[[Marlin Branches|Branches]]  
 
 **Marlin 1.2 Development**  
 [[Compiling-MarlinDEV-master]]  
