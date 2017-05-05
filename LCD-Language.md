@@ -28,6 +28,7 @@ Graphical displays provide the full freedom to display whatever we want, so long
 ## The Languages
 
 For the moment Marlin wants to support a lot of languages:
+
 Code|Language
 ----|--------
 en|English
