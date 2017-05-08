@@ -4,7 +4,9 @@
 [[Configuring Marlin|Marlin Configuration]]
 
 **Reference**  
-[[G-Code in Marlin]]
+
+[[G-Code in Marlin]]<br/>
+[[LCD Language]]
 
 **Join the Marlin Project**  
 [[Contributing to Marlin]]  
