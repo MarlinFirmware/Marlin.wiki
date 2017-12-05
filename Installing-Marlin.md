@@ -1,1 +1,1 @@
-[Article on marlinfw.org](http://marlinfw.org/docs/basics/install.html)
+This article has been moved to [marlinfw.org](http://marlinfw.org/docs/basics/install.html)!
